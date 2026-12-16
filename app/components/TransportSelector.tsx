@@ -1,5 +1,5 @@
-import { Plane, TrainFront, BusFront, CarFront } from "lucide-react"
-import { Transport, TransportBtn, TransportMode } from "../utils/types"
+import { Transport, TransportMode } from "../utils/types"
+import { TRANSPORT_MODES } from "../utils/datas/transportModes"
 import IconBtn from "./UI/Buttons/IconBtn"
 
 type TransportSelectorProps = {
@@ -13,34 +13,22 @@ export const TransportSelector = ({
 	onSelectTransport,
 	availableModes,
 }: TransportSelectorProps) => {
-	const transportModes: TransportBtn[] = [
-		{ type: TransportMode.Plane, Icon: Plane, name: "Avion" },
-		{ type: TransportMode.Train, Icon: TrainFront, name: "Train" },
-		{ type: TransportMode.Bus, Icon: BusFront, name: "Bus" },
-		{ type: TransportMode.Car, Icon: CarFront, name: "Voiture" },
-	]
-
 	return (
 		<div className="w-full flex items-center mt-5 gap-x-3">
 			<p className="font-semibold text-base">En :</p>
-			{transportModes.map((mode: TransportBtn) => {
-				const isDisabled = !availableModes.includes(mode.type)
-				const isActive = transport ? mode.type === transport.type : false
+			{Object.values(TransportMode).map((type) => {
+				const { name, Icon } = TRANSPORT_MODES[type]
+				const isDisabled = !availableModes.includes(type)
+				const isActive = transport ? type === transport.type : false
 
 				return (
 					<IconBtn
-						key={mode.type}
-						transport={mode.type}
+						key={type}
+						transport={type}
 						isActive={isActive}
 						isDisabled={isDisabled}
-						onClick={() =>
-							!isDisabled &&
-							onSelectTransport({
-								type: mode.type,
-								name: mode.name,
-							})
-						}
-						Icon={mode.Icon}
+						onClick={() => !isDisabled && onSelectTransport({ type, name })}
+						Icon={Icon}
 					/>
 				)
 			})}

@@ -92,7 +92,8 @@ yarn convert
 - [x] Comparer l'empreinte carbone du voyage calculé avec le bilan annuel pour obtenir un ratio
 - [x] Ajout d'un dark mode
 - [x] Design tokens (`app/globals.css`) et dark mode sans flash au chargement
-- [ ] Ajouter la fonctionnalité du comparatif simultané
+- [x] Ajouter la fonctionnalité du comparatif simultané (choix de la variante visuelle en cours)
+- [ ] Zoomer la carte au clic pour visualiser le trajet
 - [ ] Indiquer une durée moyenne de temps de trajet
 - [ ] Inclure dans la durée moyenne de temps de trajet le temps libre pour faire d'autres activités (travailler, lire..)
 

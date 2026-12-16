@@ -1,46 +1,45 @@
-"use client"
-import { useContext } from "react"
-import Image from "next/image"
-import { SummaryContext } from "../utils/Context"
-import hikingImg from "@/public/hikking.jpg"
-import trainTravelImg from "@/public/train-travel.jpg"
+"use client";
+import { useContext } from "react";
+import Image from "next/image";
+import { SummaryContext } from "../utils/Context";
+import hikingImg from "@/public/hikking.jpg";
+import trainTravelImg from "@/public/train-travel.jpg";
 
 const highlightClassName =
-	"underline underline-offset-4 decoration-4 decoration-brand"
+  "underline underline-offset-4 decoration-4 decoration-brand";
 
 export const ParallaxEffect = () => {
-	const { summary } = useContext(SummaryContext)
+  const { summary } = useContext(SummaryContext);
 
-	return (
-		<section className="parallax-banner relative h-64 md:h-80 overflow-clip rounded-card">
-			{/* Taller than the banner so the parallax shift never shows an edge */}
-			<div className="parallax-layer absolute inset-x-0 -top-[15%] h-[130%]">
-				<Image
-					src={summary.isSummaryVisible ? hikingImg : trainTravelImg}
-					alt=""
-					fill
-					placeholder="blur"
-					sizes="(min-width: 1152px) 1024px, 100vw"
-					className="object-cover"
-				/>
-			</div>
+  return (
+    <section className="parallax-banner relative h-64 md:h-80 overflow-clip rounded-card">
+      <div className="parallax-layer absolute inset-x-0 top-[-15%] h-[130%]">
+        <Image
+          src={summary.isSummaryVisible ? hikingImg : trainTravelImg}
+          alt=""
+          fill
+          placeholder="blur"
+          sizes="(min-width: 1152px) 1024px, 100vw"
+          className="object-cover"
+        />
+      </div>
 
-			<div className="absolute inset-0 flex items-center justify-center px-6 bg-black/20 shadow-vignette">
-				<p className="text-center text-balance text-white text-2xl md:text-4xl italic font-bold">
-					{summary.isSummaryVisible ? (
-						<>
-							Découvrir le monde, c’est aussi en{" "}
-							<span className={highlightClassName}>prendre soin</span>.
-						</>
-					) : (
-						<>
-							Choisir son <span className={highlightClassName}>chemin</span>,
-							c’est aussi choisir son{" "}
-							<span className={highlightClassName}>impact</span>.
-						</>
-					)}
-				</p>
-			</div>
-		</section>
-	)
-}
+      <div className="absolute inset-0 flex items-center justify-center px-6 bg-black/20 shadow-vignette">
+        <p className="text-center text-balance text-white text-2xl md:text-4xl italic font-bold">
+          {summary.isSummaryVisible ? (
+            <>
+              Découvrir le monde, c’est aussi en{" "}
+              <span className={highlightClassName}>prendre soin</span>.
+            </>
+          ) : (
+            <>
+              Choisir son <span className={highlightClassName}>chemin</span>,
+              c’est aussi choisir son{" "}
+              <span className={highlightClassName}>impact</span>.
+            </>
+          )}
+        </p>
+      </div>
+    </section>
+  );
+};

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import polyline from "@mapbox/polyline"
+import { getORSProfile } from "@/app/utils/fetchRoutes"
 
 export async function POST(req: NextRequest) {
 	try {
@@ -17,7 +18,7 @@ export async function POST(req: NextRequest) {
 			return NextResponse.json({ error: "API key is missing" }, { status: 500 })
 		}
 
-		const modeORS = mode !== "car" ? "cycling-regular" : "driving-car"
+		const modeORS = getORSProfile(mode)
 		const headers: HeadersInit = {
 			"Content-Type": "application/json",
 			Authorization: apiKey,

@@ -46,5 +46,5 @@ export const useDistanceCalculator = (
 		return isPlaneAvailable ? ALL_MODES : GROUND_MODES
 	}, [from, to, distance])
 
-	return { availableModes }
+	return { distance, availableModes }
 }

@@ -12,10 +12,15 @@ type Transport = {
 	name: string
 }
 
-type TransportBtn = {
-	type: TransportMode
-	Icon: LucideIcon
+type TransportMeta = {
 	name: string
+	Icon: LucideIcon
+}
+
+type ModeComparison = {
+	mode: TransportMode
+	distanceKm: number
+	emissionKg: number
 }
 
 type Coordinates = {
@@ -46,7 +51,8 @@ export type {
 	Airport,
 	City,
 	CityORS,
-	TransportBtn,
+	TransportMeta,
+	ModeComparison,
 	Transport,
 	Coordinates,
 	Equivalence,

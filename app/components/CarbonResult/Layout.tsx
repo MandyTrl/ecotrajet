@@ -6,6 +6,8 @@ import { Summary } from "./Summary"
 import { SummaryHeader } from "./SummaryHeader"
 import { CarbonGapChart } from "./CarbonGapChart"
 import { CarbonEquivalences } from "./CarbonEquivalences"
+import { ComparisonBars } from "./ComparisonBars"
+import { ComparisonCards } from "./ComparisonCards"
 import { SummaryContext, CoordinatesContext } from "@/app/utils/Context"
 
 export const CarbonResult = () => {
@@ -14,11 +16,8 @@ export const CarbonResult = () => {
 
 	return (
 		<div
-			className={clsx(
-				summary.isSummaryVisible
-					? "max-h-[820px] h-fit opacity-100"
-					: "max-h-0 opacity-0 hidden"
-			)}>
+			id="resultat"
+			className={clsx("scroll-mt-28", !summary.isSummaryVisible && "hidden")}>
 			{summary.noRouteFound && (
 				<div className="w-fit my-5 text-alert text-sm font-medium">
 					<div className="flex items-center font-semibold mb-3">
@@ -54,6 +53,27 @@ export const CarbonResult = () => {
 					<CarbonGapChart />
 				</div>
 			</div>
+
+			{summary.comparison.length > 1 && (
+				<section className="mt-10 md:mt-14">
+					<h2 className="mb-6 text-xl md:text-2xl font-medium">
+						Et avec les autres moyens de transport ?
+					</h2>
+
+					{/* Temporary: both variants side by side until one is chosen */}
+					<div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+						{[
+							{ label: "Variante A · barres", Variant: ComparisonBars },
+							{ label: "Variante B · cartes", Variant: ComparisonCards },
+						].map(({ label, Variant }) => (
+							<div key={label} className="md:p-8 md:rounded-card md:border border-line">
+								<p className="mb-4 text-xs uppercase tracking-wider text-ink-muted">{label}</p>
+								<Variant comparison={summary.comparison} selectedMode={summary.transport?.type ?? null} />
+							</div>
+						))}
+					</div>
+				</section>
+			)}
 		</div>
 	)
 }

@@ -1,4 +1,4 @@
-import { TransportMode } from "./types"
+import { ModeComparison, TransportMode } from "./types"
 
 export const emissionFactors: Record<
 	TransportMode,
@@ -58,3 +58,17 @@ export const calculateCarbonEmission = (
 
 	return Math.round(result / passengers)
 }
+
+
+export const compareTransports = (
+	modes: TransportMode[],
+	getDistanceKm: (mode: TransportMode) => number,
+	carPassengers: number
+): ModeComparison[] =>
+	modes
+		.map((mode) => {
+			const distanceKm = getDistanceKm(mode)
+			const passengers = mode === TransportMode.Car ? carPassengers : 1
+			return { mode, distanceKm, emissionKg: calculateCarbonEmission(distanceKm, mode, passengers) }
+		})
+		.sort((a, b) => a.emissionKg - b.emissionKg)

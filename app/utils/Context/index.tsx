@@ -6,7 +6,7 @@ import {
 	useCallback,
 } from "react"
 import { Coords, fetchUserLocation } from "../fetchUserLocation"
-import { Transport } from "../types"
+import { ModeComparison, Transport } from "../types"
 
 // UserLocation Context
 export type UserLocationContextProps = {
@@ -45,6 +45,7 @@ export type SummaryData = {
 	passengers: number
 	isSummaryVisible: boolean
 	drawPlaneRoute: boolean
+	comparison: ModeComparison[]
 }
 
 export type SummaryContextProps = {
@@ -62,6 +63,7 @@ export const SummaryContext = createContext<SummaryContextProps>({
 		passengers: 1,
 		isSummaryVisible: false,
 		drawPlaneRoute: false,
+		comparison: [],
 	},
 	updateSummary: () => {},
 })
@@ -84,6 +86,7 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
 		passengers: 1,
 		isSummaryVisible: false,
 		drawPlaneRoute: false,
+		comparison: [],
 	})
 
 	const updateSummary = useCallback((data: Partial<SummaryData>) => {
