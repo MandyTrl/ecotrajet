@@ -23,7 +23,17 @@ const footerGroups = [
 ];
 
 export const Footer = () => (
-  <footer className="mt-16 md:mt-24 rounded-t-4xl bg-brand-deep text-white text-xs font-light">
+  <footer className="mt-16 md:mt-24 bg-brand-deep text-white text-xs font-light">
+    {/* Inverted arch: the page (surface color) hangs into the footer as a parabola, round at any width */}
+    <svg
+      aria-hidden
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+      className="block w-full h-12 md:h-20 lg:h-28 fill-surface"
+    >
+      <path d="M0 0H100Q50 200 0 0Z" />
+    </svg>
+
     <div className="container-page flex flex-col gap-10 py-10 md:py-14">
       <div className="flex flex-col items-center gap-10 text-center md:flex-row md:items-start md:justify-between md:text-left">
         <div>

@@ -8,190 +8,198 @@
 
 /* Brand palette: same value in both themes */
 @theme {
-	--color-brand: var(--color-emerald-500);
-	--color-brand-strong: var(--color-emerald-600);
-	--color-brand-deep: var(--color-emerald-900);
-	--color-mint: var(--color-emerald-200);
-	--color-mint-pale: #e8fcf2;
-	--color-forest: #032e21;
-	--color-night: #01281e;
-	--color-warning: #edac12;
-	--color-danger: #e9164b;
+  --color-brand: var(--color-emerald-500);
+  --color-brand-strong: var(--color-emerald-600);
+  --color-brand-deep: var(--color-emerald-900);
+  --color-mint: var(--color-emerald-200);
+  --color-mint-pale: #e8fcf2;
+  --color-forest: #032e21;
+  --color-night: #01281e;
+  --color-warning: #edac12;
+  --color-danger: #e9164b;
 
-	--shadow-float: 0 5px 7px rgb(0 0 0 / 0.3);
-	--shadow-vignette: inset 0 0 80px 20px #0a2019;
+  --shadow-float: 0 5px 7px rgb(0 0 0 / 0.3);
+  --shadow-vignette: inset 0 0 80px 5px #0a2019;
 
-	--radius-card: 1.5rem;
+  --radius-card: 1.5rem;
 }
 
 /* Same side margins and max width on every page (navbar, main, footer) */
 @utility container-page {
-	@apply mx-auto w-full max-w-6xl px-5 md:px-10 lg:px-16;
+  @apply mx-auto w-full max-w-6xl px-5 md:px-10 lg:px-16;
 }
 
 /* Semantic tokens: the value switches with the theme (see :root / .dark) */
 @theme inline {
-	--font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 
-	--color-surface: var(--surface);
-	--color-ink: var(--ink);
-	--color-ink-muted: var(--ink-muted);
-	--color-accent: var(--accent);
-	--color-field: var(--field);
-	--color-field-border: var(--field-border);
-	--color-field-error: var(--field-error);
-	--color-field-error-ink: var(--field-error-ink);
-	--color-disabled: var(--disabled);
-	--color-on-disabled: var(--on-disabled);
-	--color-alert: var(--alert);
-	--color-brand-hover: var(--brand-hover);
-	--color-on-brand-hover: var(--on-brand-hover);
-	--color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-field: var(--field);
+  --color-field-border: var(--field-border);
+  --color-field-error: var(--field-error);
+  --color-field-error-ink: var(--field-error-ink);
+  --color-disabled: var(--disabled);
+  --color-on-disabled: var(--on-disabled);
+  --color-alert: var(--alert);
+  --color-brand-hover: var(--brand-hover);
+  --color-on-brand-hover: var(--on-brand-hover);
+  --color-line: var(--line);
 }
 
 :root {
-	color-scheme: light;
-	--surface: #ffffff;
-	--ink: var(--color-emerald-950);
-	--ink-muted: var(--color-gray-500);
-	--accent: var(--color-emerald-500);
-	--field: var(--color-mint-pale);
-	--field-border: transparent;
-	--field-error: var(--color-red-50);
-	--field-error-ink: var(--color-red-900);
-	--disabled: var(--color-gray-100);
-	--on-disabled: var(--color-gray-500);
-	--alert: var(--color-orange-700);
-	--brand-hover: var(--color-emerald-900);
-	--on-brand-hover: #ffffff;
-	--line: var(--color-gray-200);
+  color-scheme: light;
+  --surface: #ffffff;
+  --ink: var(--color-emerald-950);
+  --ink-muted: var(--color-gray-500);
+  --accent: var(--color-emerald-500);
+  --field: var(--color-mint-pale);
+  --field-border: transparent;
+  --field-error: var(--color-red-50);
+  --field-error-ink: var(--color-red-900);
+  --disabled: var(--color-gray-100);
+  --on-disabled: var(--color-gray-500);
+  --alert: var(--color-orange-700);
+  --brand-hover: var(--color-emerald-900);
+  --on-brand-hover: #ffffff;
+  --line: var(--color-gray-200);
+  /* Transport identity (comparison chart); validated colorblind-safe, always paired with icon + name */
+  --mode-plane: #257de0;
+  --mode-train: #00b894;
+  --mode-bus: #f2a600;
+  --mode-car: #ec4647;
 }
 
 .dark {
-	color-scheme: dark;
-	--surface: var(--color-night);
-	--ink: var(--color-emerald-100);
-	--ink-muted: var(--color-gray-200);
-	--accent: var(--color-emerald-200);
-	/* Dark: light surfaces are kept for what matters (selection, main action) */
-	--field: color-mix(in oklab, var(--color-mint) 10%, transparent);
-	--field-border: color-mix(in oklab, var(--color-mint) 30%, transparent);
-	--field-error: color-mix(in oklab, var(--color-red-500) 12%, transparent);
-	--field-error-ink: var(--color-red-200);
-	--disabled: color-mix(in oklab, var(--color-mint) 8%, transparent);
-	--on-disabled: color-mix(in oklab, var(--color-emerald-100) 40%, transparent);
-	--alert: var(--color-orange-300);
-	--brand-hover: var(--color-emerald-200);
-	--on-brand-hover: var(--color-emerald-900);
-	--line: color-mix(in oklab, var(--color-mint) 20%, transparent);
+  color-scheme: dark;
+  --surface: var(--color-night);
+  --ink: var(--color-emerald-100);
+  --ink-muted: var(--color-gray-200);
+  --accent: var(--color-emerald-200);
+  /* Dark: light surfaces are kept for what matters (selection, main action) */
+  --field: color-mix(in oklab, var(--color-mint) 10%, transparent);
+  --field-border: color-mix(in oklab, var(--color-mint) 30%, transparent);
+  --field-error: color-mix(in oklab, var(--color-red-500) 12%, transparent);
+  --field-error-ink: var(--color-red-200);
+  --disabled: color-mix(in oklab, var(--color-mint) 8%, transparent);
+  --on-disabled: color-mix(in oklab, var(--color-emerald-100) 40%, transparent);
+  --alert: var(--color-orange-300);
+  --brand-hover: var(--color-emerald-200);
+  --on-brand-hover: var(--color-emerald-900);
+  --line: color-mix(in oklab, var(--color-mint) 20%, transparent);
+  --mode-plane: #338ced;
+  --mode-train: #00a888;
+  --mode-bus: #d28e05;
 }
 
 @layer base {
-	/* Tailwind v4 border default is `currentcolor`: keeps the v3 gray default */
-	*,
-	::after,
-	::before,
-	::backdrop,
-	::file-selector-button {
-		border-color: var(--color-gray-200, currentcolor);
-	}
+  /* Tailwind v4 border default is `currentcolor`: keeps the v3 gray default */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
 
-	/* Tailwind v4 preflight resets buttons to `cursor: default` */
-	button:not(:disabled),
-	[role="button"]:not(:disabled) {
-		cursor: pointer;
-	}
+  /* Tailwind v4 preflight resets buttons to `cursor: default` */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 
-	body {
-		background-color: var(--surface);
-		color: var(--ink);
-	}
+  body {
+    background-color: var(--surface);
+    color: var(--ink);
+  }
 
-	/* Smooth anchor scroll; Next disables it on route changes (data-scroll-behavior) */
-	@media (prefers-reduced-motion: no-preference) {
-		html {
-			scroll-behavior: smooth;
-		}
-	}
+  /* Smooth anchor scroll; Next disables it on route changes (data-scroll-behavior) */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 }
 
 /* --- PARALLAX ---
    Scroll-driven animation: the layer moves slower than the page.
    No JS; unsupported browsers or reduced motion get a static image. */
 @keyframes parallax {
-	from {
-		transform: translateY(-10%);
-	}
-	to {
-		transform: translateY(10%);
-	}
+  from {
+    transform: translateY(-10%);
+  }
+  to {
+    transform: translateY(10%);
+  }
 }
 
 @supports (animation-timeline: view()) {
-	@media (prefers-reduced-motion: no-preference) {
-		.parallax-banner {
-			view-timeline-name: --banner;
-		}
-		.parallax-layer {
-			animation: parallax linear both;
-			animation-timeline: --banner;
-		}
-	}
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax-banner {
+      view-timeline-name: --banner;
+    }
+    .parallax-layer {
+      animation: parallax linear both;
+      animation-timeline: --banner;
+    }
+  }
 }
 
 /* --- LEAFLET ---  */
 /* Dims the light basemap in dark mode; markers and route are on other panes */
 .dark .leaflet-tile-pane {
-	filter: brightness(0.8);
+  filter: brightness(0.8);
 }
 
 .leaflet-container {
-	border-radius: 4px;
-	overflow: hidden;
-	position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
 }
 
 .leaflet-control-container {
-	position: absolute;
-	top: 0;
-	left: 1rem;
+  position: absolute;
+  top: 0;
+  left: 1rem;
 }
 
 .leaflet-control-zoom {
-	position: absolute;
-	border: none !important;
-	top: 10px;
-	left: -10px;
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
+  position: absolute;
+  border: none !important;
+  top: 10px;
+  left: -10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .leaflet-touch .leaflet-bar a {
-	color: white !important;
-	font-size: 18px !important;
-	width: 30px !important;
-	height: 30px !important;
-	line-height: 30px !important;
-	border: none !important;
-	border-radius: var(--radius-lg) !important;
-	background: color-mix(in oklab, var(--color-brand) 67%, transparent);
-	box-shadow: var(--shadow-float);
-	cursor: pointer;
-	transition: all 0.3s ease;
+  color: white !important;
+  font-size: 18px !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  border: none !important;
+  border-radius: var(--radius-lg) !important;
+  background: color-mix(in oklab, var(--color-brand) 67%, transparent);
+  box-shadow: var(--shadow-float);
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
 .leaflet-control-zoom-in:hover,
 .leaflet-control-zoom-out:hover {
-	background: var(--color-brand-strong) !important;
-	border: none !important;
+  background: var(--color-brand-strong) !important;
+  border: none !important;
 }
 
 /* réinitialise le style par défaut du popup */
 .leaflet-popup-content-wrapper {
-	background-color: rgba(255, 255, 255, 0.878);
-	border-radius: var(--radius-lg);
-	box-shadow: var(--shadow-float);
+  background-color: rgba(255, 255, 255, 0.878);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
 }
 
 /* .leaflet-popup-content p {
@@ -199,12 +207,12 @@
 } */
 
 .leaflet-popup-tip {
-	display: none !important;
+  display: none !important;
 }
 
 .leaflet-popup-content {
-	width: max-content !important;
-	padding: none !important;
-	margin: 6px 10px !important;
-	font-family: inherit;
+  width: max-content !important;
+  padding: none !important;
+  margin: 6px 10px !important;
+  font-family: inherit;
 }

@@ -17,9 +17,18 @@ const ThemeToggle = () => {
 			type="button"
 			onClick={toggleTheme}
 			aria-label="Basculer entre le thème clair et le thème sombre"
-			className="w-fit h-fit p-2 rounded-full border border-transparent bg-gray-200 text-forest hover:border-surface dark:bg-emerald-100/80 ease-in-out duration-300 transition-all">
-			<Moon size={18} strokeWidth={2} className="dark:hidden" />
-			<Sun size={18} strokeWidth={2} className="hidden dark:block" />
+			className="group grid place-items-center p-2 rounded-full bg-gray-200 text-forest ring-mint/40 transition-all duration-300 ease-out hover:bg-mint hover:ring-4 active:scale-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/60 dark:bg-emerald-100/80 dark:hover:bg-mint dark:ring-mint/30 motion-reduce:transition-none">
+			{/* Both icons share one grid cell: rotate + scale cross-fade on theme switch */}
+			<Moon
+				size={18}
+				strokeWidth={2}
+				className="col-start-1 row-start-1 transition-all duration-500 ease-out group-hover:-rotate-20 dark:rotate-90 dark:scale-0 dark:opacity-0 motion-reduce:transition-none"
+			/>
+			<Sun
+				size={18}
+				strokeWidth={2}
+				className="col-start-1 row-start-1 -rotate-90 scale-0 opacity-0 transition-all duration-500 ease-out dark:rotate-0 dark:scale-100 dark:opacity-100 dark:group-hover:rotate-90 motion-reduce:transition-none"
+			/>
 		</button>
 	)
 }
