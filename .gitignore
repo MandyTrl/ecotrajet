@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw OurAirports dump (regenerate with yarn convert, see README)
+/app/utils/datas/airports.csv

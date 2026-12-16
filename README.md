@@ -41,6 +41,12 @@ yarn dev
 
 Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur pour voir l'application.
 
+(Optionnel) Régénérez la liste des aéroports commerciaux (`app/utils/datas/filtered_airports.json`) : téléchargez [airports.csv](https://ourairports.com/data/airports.csv) dans `app/utils/datas/` (fichier non versionné), puis :
+
+```bash
+yarn convert
+```
+
 <br>
 
 ## 🏗️ Structure du projet
@@ -98,6 +104,7 @@ Les émissions de CO2 sont calculées à partir de données fournies par :
 
 - [Base Empreinte®](https://prod-basecarbonesolo.ademe-dri.fr/documentation/UPLOAD_DOC_FR/index.htm?sommaire.htm)
 - [Open Route Service](https://giscience.github.io/openrouteservice/)
+- [OurAirports](https://ourairports.com/data/) (aéroports avec vols réguliers, pour savoir si l'avion est pertinent)
 - Rapports environnementaux, articles et études spécialisées.
 
 <br>

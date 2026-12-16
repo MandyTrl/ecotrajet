@@ -20,8 +20,8 @@ export const Navbar = () => {
           <Image
             src="/logo.svg"
             alt="ecotrajet"
-            width={60}
-            height={60}
+            width={70}
+            height={70}
             loading="eager"
             className="dark:hidden"
           />
