@@ -1,19 +1,20 @@
 import clsx from "clsx";
 import { ModeComparison, TransportMode } from "@/app/utils/types";
 import { TRANSPORT_MODES, modeColor } from "@/app/utils/datas/transportModes";
+import { SelectedBadge } from "./SelectedBadge";
 
 type ComparisonProps = {
   comparison: ModeComparison[];
   selectedMode: TransportMode | null;
 };
 
-// Variant A: ranked horizontal bars, length proportional to the emission
+// Ranked horizontal bars, length proportional to the emission
 export const ComparisonBars = ({ comparison, selectedMode }: ComparisonProps) => {
   const maxKg = Math.max(...comparison.map(({ emissionKg }) => emissionKg), 1);
   const lowestKg = comparison[0]?.emissionKg ?? 0;
 
   return (
-    <ul className="flex flex-col gap-5">
+    <ul className="flex flex-1 flex-col justify-between gap-5">
       {comparison.map(({ mode, emissionKg, distanceKm }, index) => {
         const { name, Icon } = TRANSPORT_MODES[mode];
         const isSelected = mode === selectedMode;
@@ -24,7 +25,7 @@ export const ComparisonBars = ({ comparison, selectedMode }: ComparisonProps) =>
               <span className={clsx("flex items-center gap-2", isSelected && "font-semibold")}>
                 <Icon size={20} strokeWidth={1.5} aria-hidden />
                 {name}
-                {isSelected && <span className="text-xs font-normal text-ink-muted">· ton choix</span>}
+                {isSelected && <SelectedBadge />}
               </span>
 
               <span className="text-right tabular-nums">
@@ -32,7 +33,7 @@ export const ComparisonBars = ({ comparison, selectedMode }: ComparisonProps) =>
                 <span className="block text-xs text-ink-muted">
                   {index === 0
                     ? `🌱 le plus sobre · ${Math.round(distanceKm)} km`
-                    : `×${lowestKg ? Math.round(emissionKg / lowestKg) : "–"} · ${Math.round(distanceKm)} km`}
+                    : `×${lowestKg ? Math.round(emissionKg / lowestKg) : "–"} vs le plus sobre · ${Math.round(distanceKm)} km`}
                 </span>
               </span>
             </div>

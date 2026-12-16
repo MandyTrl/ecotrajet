@@ -2,7 +2,7 @@
 import { useContext } from "react";
 import Image from "next/image";
 import { SummaryContext } from "../utils/Context";
-import hikingImg from "@/public/hikking.jpg";
+import hikingImg from "@/public/hikking.avif";
 import trainTravelImg from "@/public/train-travel.jpg";
 
 const highlightClassName =

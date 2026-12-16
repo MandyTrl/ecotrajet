@@ -9,19 +9,14 @@ export const WalkingSection = () => (
       description="boy with dog walking"
       center
       loading="eager"
-      className="w-72 md:w-96 dark:hidden"
+      className="w-72 dark:hidden"
     />
     <Illustration
       source={bicycleImg}
       description="boy with dog walking"
       center
       loading="eager"
-      className="hidden w-72 md:w-96 dark:block"
+      className="hidden w-72 dark:block"
     />
-
-    <p className="text-sm font-medium tracking-wider text-center">
-      Marche ou vélo, c&apos;est la meilleure option pour la planète et pour ta
-      santé !
-    </p>
   </div>
 );

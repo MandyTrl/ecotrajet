@@ -8,8 +8,9 @@ export type RouteResult = {
 	noRouteFound: boolean
 }
 
+// The bus drives on the same roads as the car, so it shares its distance
 export const getORSProfile = (mode: TransportMode) =>
-	mode === TransportMode.Car ? "driving-car" : "cycling-regular"
+	mode === TransportMode.Car || mode === TransportMode.Bus ? "driving-car" : "cycling-regular"
 
 const fetchRoute = async (
 	from: number[],

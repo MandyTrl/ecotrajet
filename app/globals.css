@@ -66,7 +66,7 @@
   --on-brand-hover: #ffffff;
   --line: var(--color-gray-200);
   /* Transport identity (comparison chart); validated colorblind-safe, always paired with icon + name */
-  --mode-plane: #257de0;
+  --mode-plane: var(--color-gray-950);
   --mode-train: #00b894;
   --mode-bus: #f2a600;
   --mode-car: #ec4647;
@@ -89,7 +89,8 @@
   --brand-hover: var(--color-emerald-200);
   --on-brand-hover: var(--color-emerald-900);
   --line: color-mix(in oklab, var(--color-mint) 20%, transparent);
-  --mode-plane: #338ced;
+  /* Plane = strongest contrast with the surface: black in light, white in dark */
+  --mode-plane: var(--color-gray-50);
   --mode-train: #00a888;
   --mode-bus: #d28e05;
 }
