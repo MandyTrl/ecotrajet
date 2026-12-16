@@ -23,12 +23,12 @@ export default function Project() {
 							<span className="font-semibold">ecotrajet</span> est un projet
 							indépendant, totalement gratuit qui utilise des données publiques
 							et des ressources open-sources reconnues. Il estime
-							l&apos;empreinte carbone génerée d&apos;un déplacement en fonction
+							l&apos;empreinte carbone générée d&apos;un déplacement en fonction
 							du transport utilisé. Pour plus d&apos;informations à ce sujet
-							veuillez-consulter la page{" "}
+							veuillez consulter la page{" "}
 							<CustomLink
 								link="/calculs-et-sources"
-								text=" Calcul et sources"
+								text=" Calculs et sources"
 							/>
 							.
 						</p>
@@ -54,13 +54,13 @@ export default function Project() {
 							chacun de faire des choix plus éclairés.
 						</p>
 						<p>
-							Cet outil est donc destiné à tout ceux soucieux de limiter leur
+							Cet outil est donc destiné à tous ceux soucieux de limiter leur
 							bilan carbone ou curieux de connaître l&apos;impact de leur
 							voyage.
 						</p>
 						<p>
 							La première version a été développée et designée en un mois
-							seulement. Des améliorations sont prévues, et nous sommes preneur
+							seulement. Des améliorations sont prévues, et nous sommes preneurs
 							de tout retour constructif ou proposition pour rendre cette
 							expérience meilleure.
 						</p>
