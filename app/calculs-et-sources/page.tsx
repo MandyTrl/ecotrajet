@@ -90,7 +90,7 @@ export default function CalculationAndSources() {
 							meilleure granularité nous vous recommandons de vous référer à
 							Base Empreinte®.
 						</p>
-						<p className="flex w-full lg:hover:px-6 lg:w-fit mt-6 mb-2 p-2 border border-emerald-900 dar:border-emerald-200 rounded-md duration-300 transform-all ease-in-out">
+						<p className="flex w-full lg:hover:px-6 lg:w-fit mt-6 mb-2 p-2 border border-emerald-900 dark:border-emerald-200 rounded-md duration-300 transition-all ease-in-out">
 							Exemple pour un trajet en voiture 🚗{" "}
 						</p>
 						<p>

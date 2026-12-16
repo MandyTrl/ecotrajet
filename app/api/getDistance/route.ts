@@ -13,18 +13,18 @@ export async function POST(req: NextRequest) {
 		}
 
 		const apiKey = process.env.ORS_API_KEY
-		const modeORS = mode !== "car" ? "cycling-regular" : "driving-car"
-
-		const headers: HeadersInit = {
-			"Content-Type": "application/json",
+		if (!apiKey) {
+			return NextResponse.json({ error: "API key is missing" }, { status: 500 })
 		}
 
-		if (apiKey) {
-			headers.Authorization = apiKey
+		const modeORS = mode !== "car" ? "cycling-regular" : "driving-car"
+		const headers: HeadersInit = {
+			"Content-Type": "application/json",
+			Authorization: apiKey,
 		}
 
 		const fetchRoute = async (radius = 500, attempt = 1, maxAttempts = 5) => {
-			const url = `https://api.openrouteservice.org/v2/directions/${modeORS}`
+			const url = `https://api.heigit.org/openrouteservice/v2/directions/${modeORS}`
 
 			const body = {
 				coordinates: [from, to],
@@ -39,6 +39,11 @@ export async function POST(req: NextRequest) {
 			})
 
 			const data = await response.json()
+
+			// Sans ce garde-fou, une clé invalide serait masquée en "aucun trajet trouvé"
+			if (response.status === 401 || response.status === 403) {
+				throw new Error("ORS authentication failed: check ORS_API_KEY")
+			}
 
 			// Gestion des trajets impossibles (intercontinenteaux - ou pas de route exploitable proche de trouvée)
 			if (!data.routes || data.routes.length === 0) {

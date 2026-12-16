@@ -25,11 +25,11 @@ export async function GET(req: NextRequest) {
 	// const focusPoint =
 	// 	lat && lon && `&focus.point.lat=${lat}&focus.point.lon=${lon}`
 
-	const endpoint = "https://api.openrouteservice.org/geocode/autocomplete"
-	const url = `${endpoint}?api_key=${apiKey}&layers=locality&text=${city}&size=5`
+	const endpoint = "https://api.heigit.org/pelias/v1/autocomplete"
+	const url = `${endpoint}?layers=locality&text=${encodeURIComponent(city)}&size=5`
 
 	try {
-		const response = await fetch(url)
+		const response = await fetch(url, { headers: { Authorization: apiKey } })
 
 		if (!response.ok) {
 			throw new Error("Failed to fetch city data")

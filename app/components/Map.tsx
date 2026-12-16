@@ -82,7 +82,7 @@ export const Map: React.FC = () => {
 			})
 
 			L.tileLayer(
-				"https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}{r}.png",
+				`https://basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}{r}.png?key=${process.env.NEXT_PUBLIC_CARTO_API_KEY}`,
 				{
 					attribution: "©CARTO ©OpenStreetMap",
 				}

@@ -1,5 +1,11 @@
 "use client"
-import { createContext, ReactNode, useState, useEffect } from "react"
+import {
+	createContext,
+	ReactNode,
+	useState,
+	useEffect,
+	useCallback,
+} from "react"
 import { fetchUserLocation } from "../fetchUserLocation"
 import { Transport } from "../types"
 
@@ -104,26 +110,15 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
 	})
 
 	useEffect(() => {
-		const storedTheme = localStorage.getItem("theme")
-		document.documentElement.classList.toggle("dark", storedTheme === "dark")
+		localStorage.setItem("theme", darkMode ? "dark" : "light")
+		document.documentElement.classList.toggle("dark", darkMode)
+	}, [darkMode])
 
-		if (storedTheme) {
-			setDarkMode(storedTheme === "dark")
-		} else {
-			localStorage.setItem("theme", "light")
-			setDarkMode(false)
-		}
-	}, [])
+	const handleTheme = (theme: boolean) => setDarkMode(theme)
 
-	const handleTheme = (theme: boolean) => {
-		setDarkMode(theme)
-		localStorage.setItem("theme", theme ? "dark" : "light")
-		document.documentElement.classList.toggle("dark", theme)
-	}
-
-	const updateSummary = (data: Partial<SummaryData>) => {
+	const updateSummary = useCallback((data: Partial<SummaryData>) => {
 		setSummary((prev) => ({ ...prev, ...data }))
-	}
+	}, [])
 
 	const handleCoordinates = ({
 		from,
@@ -138,10 +133,9 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
 		}))
 	}
 
-	const handleUserLocation = async () => {
-		const location = await fetchUserLocation()
-		setUserLocation(location)
-	}
+	const handleUserLocation = useCallback(async () => {
+		setUserLocation(await fetchUserLocation())
+	}, [])
 
 	return (
 		<ThemeContext.Provider

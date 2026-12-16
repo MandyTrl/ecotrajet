@@ -1,44 +1,34 @@
-import { useEffect, useState } from "react"
+import { useEffect, useMemo } from "react"
 import { calculateHaversineDistance } from "../calculateHarvesineDistance"
 import { TransportMode } from "../types"
 import { CoordinatesType, SummaryData } from "../Context"
 
+const MAX_GROUND_DISTANCE_KM = 5900
+const ALL_MODES = [
+	TransportMode.Car,
+	TransportMode.Bus,
+	TransportMode.Train,
+	TransportMode.Plane,
+]
+
 export const useDistanceCalculator = (
-	coordinates: CoordinatesType,
+	{ from, to }: CoordinatesType,
 	updateSummary: (data: Partial<SummaryData>) => void
 ) => {
-	const [availableModes, setAvailableModes] = useState<TransportMode[]>([
-		TransportMode.Car,
-		TransportMode.Bus,
-		TransportMode.Train,
-		TransportMode.Plane,
-	])
+	const distance = useMemo(
+		() =>
+			from && to
+				? calculateHaversineDistance(from.lat, from.lon, to.lat, to.lon)
+				: 0,
+		[from, to]
+	)
 
 	useEffect(() => {
-		if (!coordinates.from || !coordinates.to) {
-			updateSummary({ distance: 0 })
-		} else {
-			const distance = calculateHaversineDistance(
-				coordinates.from.lat,
-				coordinates.from.lon,
-				coordinates.to.lat,
-				coordinates.to.lon
-			)
+		updateSummary({ distance })
+	}, [distance, updateSummary])
 
-			updateSummary({ distance })
-
-			setAvailableModes(
-				distance > 5900
-					? [TransportMode.Plane]
-					: [
-							TransportMode.Car,
-							TransportMode.Bus,
-							TransportMode.Train,
-							TransportMode.Plane,
-					  ]
-			)
-		}
-	}, [coordinates.from, coordinates.to])
+	const availableModes =
+		distance > MAX_GROUND_DISTANCE_KM ? [TransportMode.Plane] : ALL_MODES
 
 	return { availableModes }
 }

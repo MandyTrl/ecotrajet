@@ -20,7 +20,24 @@ export const MapContainer = () => {
 					Leaflet
 				</Link>
 
-				<span>🍃 | ©CARTO ©OpenStreetMap</span>
+				<span>
+					🍃 | ©{" "}
+					<Link
+						href="https://www.openstreetmap.org/copyright"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="underline">
+						OpenStreetMap
+					</Link>{" "}
+					contributors, ©{" "}
+					<Link
+						href="https://carto.com/attribution/"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="underline">
+						CARTO
+					</Link>
+				</span>
 			</div>
 		</div>
 	)
