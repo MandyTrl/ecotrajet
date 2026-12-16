@@ -1,7 +1,7 @@
 "use client"
 import { useContext } from "react"
 import clsx from "clsx"
-import { MessageCircleWarning } from "lucide-react"
+import { MessageCircleExclamationPoint } from "lucide-react"
 import { Summary } from "./Summary"
 import { SummaryHeader } from "./SummaryHeader"
 import { CarbonGapChart } from "./CarbonGapChart"
@@ -22,7 +22,7 @@ export const CarbonResult = () => {
 			{summary.noRouteFound && (
 				<div className="w-fit my-5 text-orange-700 text-sm font-medium dark:bg-white">
 					<div className="flex items-center font-semibold mb-3">
-						<MessageCircleWarning
+						<MessageCircleExclamationPoint
 							color="#C64133"
 							size={20}
 							strokeWidth={2}

@@ -1,7 +1,23 @@
-@import "leaflet/dist/leaflet.css";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "leaflet/dist/leaflet.css" layer(base);
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+}
+
+/* Tailwind v4 border default is `currentcolor`: keeps the v3 gray default */
+@layer base {
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		border-color: var(--color-gray-200, currentcolor);
+	}
+}
 
 :root {
 	--background: #ffffff;

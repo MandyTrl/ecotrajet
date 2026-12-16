@@ -17,7 +17,7 @@ export const Navbar = () => {
 	return (
 		<header
 			className={clsx(
-				isMobile && "sticky top-0 z-[1200] shadow-sm",
+				isMobile && "sticky top-0 z-1200 shadow-xs",
 				"w-full px-5 lg:px-16 bg-white dark:bg-[#01281e] w-full flex items-center justify-between"
 			)}>
 			<Link href="/">

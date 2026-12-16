@@ -7,7 +7,7 @@ export const Summary = () => {
 	const { summary } = useContext(SummaryContext)
 
 	return (
-		<div className="w-fit flex flex-col ease-in-out transform-all duration-300">
+		<div className="w-fit flex flex-col ease-in-out transition-all duration-300">
 			<div className="flex items-center">
 				<UsersRound
 					color="#032E21"
@@ -42,7 +42,7 @@ export const Summary = () => {
 				<span className="font-medium tracking-widder mr-2 md:mr-3 md:text-lg">
 					Émissions estimées:{" "}
 				</span>
-				<span className="w-fit h-fit py-[1px] px-2 md:px-3 text-center font-semibold text-xl bg-emerald-200 rounded-md dark:text-emerald-900">
+				<span className="w-fit h-fit py-px px-2 md:px-3 text-center font-semibold text-xl bg-emerald-200 rounded-md dark:text-emerald-900">
 					{summary.carbonEmission} kgCO₂
 				</span>
 			</p>

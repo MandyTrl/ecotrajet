@@ -50,7 +50,7 @@ const SearchInput = ({
 					placeholder={placeholder}
 					type={type}
 					className={clsx(
-						"flex-1 py-2 px-3 bg-transparent placeholder:text-sm focus:outline-none",
+						"flex-1 py-2 px-3 bg-transparent placeholder:text-sm focus:outline-hidden",
 						error && "text-red-900 placeholder:text-red-700"
 					)}
 					value={selectedValue}
