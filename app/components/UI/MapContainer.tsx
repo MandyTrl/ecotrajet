@@ -8,10 +8,12 @@ const Map = dynamic(() => import("../Map").then((mod) => mod.Map), {
 
 export const MapContainer = () => {
 	return (
-		<div className="md:flex-1 w-full h-80 border-2 border-grey-600/50 mb-6 rounded-md">
-			<Map />
+		<div className="flex flex-col gap-2">
+			<div className="h-72 md:h-80 lg:h-auto lg:min-h-80 lg:flex-1 overflow-clip rounded-xl border border-line">
+				<Map />
+			</div>
 
-			<div className="text-xs mt-2 text-right text-ink-muted pr-1">
+			<div className="text-xs text-right text-ink-muted pr-1">
 				<Link
 					href="https://leafletjs.com"
 					target="_blank"

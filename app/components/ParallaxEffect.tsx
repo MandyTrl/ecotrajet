@@ -1,38 +1,46 @@
 "use client"
 import { useContext } from "react"
+import Image from "next/image"
 import { SummaryContext } from "../utils/Context"
+import hikingImg from "@/public/hikking.jpg"
+import trainTravelImg from "@/public/train-travel.jpg"
+
+const highlightClassName =
+	"underline underline-offset-4 decoration-4 decoration-brand"
 
 export const ParallaxEffect = () => {
 	const { summary } = useContext(SummaryContext)
-	const bgImg = summary.isSummaryVisible ? "/hikking.jpg" : "/train-travel.jpg"
 
 	return (
-		<div
-			className="relative parallax-container w-full h-[350px] bg-fixed bg-center bg-cover bg-no-repeat rounded-md mt-10 md:mt-28"
-			style={{ backgroundImage: `url(${bgImg})` }}>
-			<div className="absolute inset-0 flex items-center justify-center bg-black/20 rounded-md">
-				{summary.isSummaryVisible ? (
-					<p className="w-full text-center z-10 text-white text-4xl italic font-bold">
-						Découvrir le monde, c’est aussi en{" "}
-						<span className="underline underline-offset-4 decoration-4 decoration-brand">
-							prendre soin
-						</span>
-						.
-					</p>
-				) : (
-					<p className="w-full text-center z-10 text-white text-4xl italic font-bold">
-						Choisir son{" "}
-						<span className="underline underline-offset-4 decoration-4 decoration-brand">
-							chemin
-						</span>
-						, c’est aussi choisir son{" "}
-						<span className="underline underline-offset-4 decoration-4 decoration-brand">
-							impact
-						</span>
-						.
-					</p>
-				)}
+		<section className="parallax-banner relative h-64 md:h-80 overflow-clip rounded-card">
+			{/* Taller than the banner so the parallax shift never shows an edge */}
+			<div className="parallax-layer absolute inset-x-0 -top-[15%] h-[130%]">
+				<Image
+					src={summary.isSummaryVisible ? hikingImg : trainTravelImg}
+					alt=""
+					fill
+					placeholder="blur"
+					sizes="(min-width: 1152px) 1024px, 100vw"
+					className="object-cover"
+				/>
 			</div>
-		</div>
+
+			<div className="absolute inset-0 flex items-center justify-center px-6 bg-black/20 shadow-vignette">
+				<p className="text-center text-balance text-white text-2xl md:text-4xl italic font-bold">
+					{summary.isSummaryVisible ? (
+						<>
+							Découvrir le monde, c’est aussi en{" "}
+							<span className={highlightClassName}>prendre soin</span>.
+						</>
+					) : (
+						<>
+							Choisir son <span className={highlightClassName}>chemin</span>,
+							c’est aussi choisir son{" "}
+							<span className={highlightClassName}>impact</span>.
+						</>
+					)}
+				</p>
+			</div>
+		</section>
 	)
 }

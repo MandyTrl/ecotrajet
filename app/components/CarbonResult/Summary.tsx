@@ -17,7 +17,7 @@ export const Summary = () => {
 			</div>
 
 			<p>
-				<span className="font-medium tracking-widder mr-2 md:mr-3 md:text-lg">
+				<span className="font-medium tracking-wider mr-2 md:mr-3 md:text-lg">
 					En:{" "}
 				</span>
 				<span>
@@ -28,7 +28,7 @@ export const Summary = () => {
 			</p>
 
 			<p>
-				<span className="font-medium tracking-widder mr-2 md:mr-3 md:text-lg">
+				<span className="font-medium tracking-wider mr-2 md:mr-3 md:text-lg">
 					Distance:{" "}
 				</span>
 				<span className="font-semibold text-xl">{summary.distance}</span>
@@ -37,7 +37,7 @@ export const Summary = () => {
 			</p>
 
 			<p>
-				<span className="font-medium tracking-widder mr-2 md:mr-3 md:text-lg">
+				<span className="font-medium tracking-wider mr-2 md:mr-3 md:text-lg">
 					Émissions estimées:{" "}
 				</span>
 				<span className="w-fit h-fit py-px px-2 md:px-3 text-center font-semibold text-xl bg-mint text-forest rounded-md">

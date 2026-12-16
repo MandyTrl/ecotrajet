@@ -9,7 +9,7 @@ export const CarbonEquivalences = () => {
 
 	return (
 		<div className="flex flex-col justify-between mt-7 md:mt-0">
-			<span className="font-medium tracking-widder md:text-lg mb-2 md:mb-4 block">
+			<span className="font-medium tracking-wider md:text-lg mb-2 md:mb-4 block">
 				Ce qui équivaut à:
 			</span>
 

@@ -36,21 +36,23 @@ export const CarbonResult = () => {
 					</p>
 				</div>
 			)}
-			<p className="w-full mt-9 mb-5 md:my-14 text-xl text-left md:text-2xl lg:text-3xl font-medium">
+			<p className="w-full mb-6 md:mb-8 text-xl text-left md:text-2xl lg:text-3xl font-medium">
 				Résultat
 			</p>
 
-			<div className="w-fit flex flex-col md:items-end lg:flex-row lg:gap-x-16">
-				<div>
-					<SummaryHeader coordinates={coordinates} />
+			<div className="md:flex md:justify-center md:p-8 lg:p-10 md:rounded-card md:border border-line">
+				<div className="w-fit flex flex-col md:items-end lg:flex-row lg:gap-x-16">
+					<div>
+						<SummaryHeader coordinates={coordinates} />
 
-					<div className="w-full flex flex-col md:flex-row md:items-end md:order-last lg:gap-x-14">
-						<Summary />
-						<CarbonEquivalences />
+						<div className="w-full flex flex-col md:flex-row md:items-end md:order-last lg:gap-x-14">
+							<Summary />
+							<CarbonEquivalences />
+						</div>
 					</div>
-				</div>
 
-				<CarbonGapChart />
+					<CarbonGapChart />
+				</div>
 			</div>
 		</div>
 	)
