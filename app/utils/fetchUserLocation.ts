@@ -1,33 +1,15 @@
-export const fetchUserLocation = async (): Promise<{
-	lat: number
-	lon: number
-} | null> => {
-	if (!("geolocation" in navigator)) {
-		console.warn("Geolocation is not supported by this browser.")
-		return { lat: 48.866667, lon: 2.333333 } // Paris
-	}
+export type Coords = { lat: number; lon: number }
 
-	try {
-		const position = await new Promise<GeolocationPosition>(
-			(resolve, reject) => {
-				navigator.geolocation.getCurrentPosition(resolve, reject, {
-					enableHighAccuracy: true, //précision élevée si possible
-					timeout: 10000, //tps max pour obtenir la position
-					maximumAge: 0, //empêche la réutilisation de positions mises en cache
-				})
-			}
+// Rejette avec une GeolocationPositionError (code 1 refus, 2 indisponible, 3 délai) ou une Error si non supportée
+export const fetchUserLocation = (): Promise<Coords> =>
+	new Promise((resolve, reject) => {
+		if (!("geolocation" in navigator))
+			return reject(new Error("Geolocation is not supported by this browser"))
+
+		navigator.geolocation.getCurrentPosition(
+			({ coords }) => resolve({ lat: coords.latitude, lon: coords.longitude }),
+			reject,
+			// Précision « ville » suffisante pour un bilan carbone : pas de GPS, et position de < 5 min réutilisée
+			{ timeout: 10_000, maximumAge: 300_000 }
 		)
-		const { latitude, longitude } = position.coords
-
-		if (position.coords.accuracy > 500) {
-			alert(
-				"🎯 La position est approximative. Elle dépend fortement de votre appareil et de son environnement. Essayez d'activer le GPS ou de vérifier votre connexion pour plus de précisions."
-			)
-		}
-
-		return { lon: longitude, lat: latitude }
-	} catch (error) {
-		console.warn("Geolocation permission denied or error occurred:", error)
-		return null
-	}
-}
+	})

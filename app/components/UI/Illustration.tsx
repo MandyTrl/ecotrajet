@@ -8,6 +8,7 @@ type IllustrationProps = {
 	description?: string
 	center?: boolean
 	className?: string
+	loading?: "eager" | "lazy"
 }
 
 export const Illustration = ({
@@ -15,6 +16,7 @@ export const Illustration = ({
 	description,
 	center,
 	className,
+	loading,
 }: IllustrationProps) => {
 	const bp = useBreakpoint()
 	const isMobile = bp === "mobile"
@@ -26,6 +28,7 @@ export const Illustration = ({
 			height={isMobile ? 300 : 450}
 			alt={description ? description : ""}
 			aria-hidden={description ? true : false}
+			loading={loading}
 			className={clsx(center ? "mx-auto" : "mx-auto lg:mx-0", className)}
 		/>
 	)

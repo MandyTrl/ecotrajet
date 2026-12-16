@@ -7,8 +7,6 @@ import { MobileNav } from "./MobileNav"
 import { Navigation } from "./Navigation"
 import ThemeToggle from "../UI/ThemeToggle"
 
-const logoClassName = "w-[100px] lg:w-[150px]"
-
 export const Navbar = () => {
 	const bp = useBreakpoint()
 	const isMobile = bp === "mobile"
@@ -23,18 +21,18 @@ export const Navbar = () => {
 				<Image
 					src="/logo.svg"
 					alt="ecotrajet"
-					width={150}
+					width={60}
 					height={60}
-					priority
-					className={clsx(logoClassName, "dark:hidden")}
+					loading="eager"
+					className="dark:hidden"
 				/>
 				<Image
 					src="/logo-dm.svg"
 					alt="ecotrajet"
-					width={150}
+					width={60}
 					height={60}
-					priority
-					className={clsx(logoClassName, "hidden dark:block")}
+					loading="eager"
+					className="hidden dark:block"
 				/>
 			</Link>
 

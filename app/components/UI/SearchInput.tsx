@@ -1,5 +1,5 @@
 import clsx from "clsx"
-import { ChangeEvent, FocusEventHandler } from "react"
+import { ChangeEvent, FocusEventHandler, ReactNode } from "react"
 
 type InputProps = {
 	name: string
@@ -10,6 +10,7 @@ type InputProps = {
 	type: string
 	selectedValue: string
 	error?: boolean
+	action?: ReactNode
 	onSelect: (value: string) => void
 	onBlur: FocusEventHandler
 }
@@ -22,6 +23,7 @@ const SearchInput = ({
 	type,
 	selectedValue,
 	error,
+	action,
 	onSelect,
 	onBlur,
 }: InputProps) => {
@@ -39,7 +41,7 @@ const SearchInput = ({
 
 			<div
 				className={clsx(
-					"w-full flex items-center justify-around my-[2px] rounded-md border-b dark:border",
+					"w-full flex items-center justify-around my-0.5 rounded-md border-b dark:border",
 					error
 						? "bg-field-error border-red-500/50 focus-within:border-red-500"
 						: "bg-field border-field-border focus-within:border-brand"
@@ -59,6 +61,7 @@ const SearchInput = ({
 					autoComplete="off"
 					aria-invalid={error}
 				/>
+				{action}
 				{selectedValue.length >= 2 && (
 					<button
 						type="button"

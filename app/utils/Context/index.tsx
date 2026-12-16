@@ -5,18 +5,18 @@ import {
 	useState,
 	useCallback,
 } from "react"
-import { fetchUserLocation } from "../fetchUserLocation"
+import { Coords, fetchUserLocation } from "../fetchUserLocation"
 import { Transport } from "../types"
 
 // UserLocation Context
 export type UserLocationContextProps = {
-	userLocation: { lat: number; lon: number } | null
-	handleUserLocation: () => Promise<void>
+	userLocation: Coords | null
+	handleUserLocation: () => Promise<Coords>
 }
 
 export const UserLocationContext = createContext<UserLocationContextProps>({
 	userLocation: null,
-	handleUserLocation: async () => {},
+	handleUserLocation: fetchUserLocation,
 })
 
 // Coordinates Context
@@ -68,10 +68,7 @@ export const SummaryContext = createContext<SummaryContextProps>({
 
 // Provider pour encapsuler la logique de gestion des états
 export const AppProviders = ({ children }: { children: ReactNode }) => {
-	const [userLocation, setUserLocation] = useState<{
-		lat: number
-		lon: number
-	} | null>(null)
+	const [userLocation, setUserLocation] = useState<Coords | null>(null)
 
 	const [coordinates, setCoordinates] = useState<CoordinatesType>({
 		from: null,
@@ -107,7 +104,9 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
 	}
 
 	const handleUserLocation = useCallback(async () => {
-		setUserLocation(await fetchUserLocation())
+		const location = await fetchUserLocation()
+		setUserLocation(location)
+		return location
 	}, [])
 
 	return (

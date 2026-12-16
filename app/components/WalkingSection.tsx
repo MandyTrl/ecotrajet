@@ -8,12 +8,14 @@ export const WalkingSection = () => (
 			source={walkingImg}
 			description="boy with dog walking"
 			center
+			loading="eager"
 			className="dark:hidden"
 		/>
 		<Illustration
 			source={bicycleImg}
 			description="boy with dog walking"
 			center
+			loading="eager"
 			className="hidden dark:block"
 		/>
 

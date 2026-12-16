@@ -1,7 +1,7 @@
 "use client"
-import { useContext, useEffect, useRef, useState } from "react"
+import { useContext, useRef, useState } from "react"
 import clsx from "clsx"
-import { FlagTriangleRight } from "lucide-react"
+import { FlagTriangleRight, LocateFixed } from "lucide-react"
 import {
 	UserLocationContext,
 	CoordinatesContext,
@@ -14,6 +14,12 @@ type InputState = {
 	value: string
 	isValid: boolean
 	lastSelected: string | null
+}
+
+const GEOLOC_ERRORS: Record<number, string> = {
+	1: "Géolocalisation refusée : autorise-la pour ce site dans ton navigateur",
+	2: "Position indisponible : vérifie que la localisation est activée sur ton appareil",
+	3: "La localisation a pris trop de temps, réessaie",
 }
 
 export const CitiesSelector = () => {
@@ -30,13 +36,32 @@ export const CitiesSelector = () => {
 	const [activeField, setActiveField] = useState<"from" | "to" | null>(null)
 	const [isOpen, setIsOpen] = useState<boolean>(false)
 	const [errorMsg, setErrorMsg] = useState<string | null>(null)
+	const [isLocating, setIsLocating] = useState(false)
 	const selectionRef = useRef(false) // Ref pour éviter le conflit blur / Cityclick
 
 	const hasSuggestions = suggestions && suggestions.length !== 0
 
-	useEffect(() => {
-		handleUserLocation()
-	}, [handleUserLocation])
+	const handleLocate = async () => {
+		setIsLocating(true)
+		try {
+			const location = await handleUserLocation()
+			const name = "Ma position"
+			handleCoordinates({ from: { name, ...location }, to: coordinates.to })
+			setInputs((prev) => ({
+				...prev,
+				from: { value: name, isValid: true, lastSelected: name },
+			}))
+			setErrorMsg(null)
+		} catch (error) {
+			setErrorMsg(
+				error instanceof GeolocationPositionError
+					? GEOLOC_ERRORS[error.code]
+					: "Ton navigateur ne gère pas la géolocalisation"
+			)
+		} finally {
+			setIsLocating(false)
+		}
+	}
 
 	const fetchCities = async (value: string) => {
 		try {
@@ -147,12 +172,12 @@ export const CitiesSelector = () => {
 
 	return (
 		<div className="relative w-full flex flex-col mt-4 lg:mt-0 pl-3">
-			<p className="absolute top-[3px] left-[-6px] border-2 border-accent rounded-full h-[10px] w-[10px] bg-surface z-10"></p>
-			<p className="absolute top-[9px] left-[-3px] border-dotted border-l-4 border-accent h-[52px]"></p>
+			<p className="absolute top-0.75 -left-1.5 border-2 border-accent rounded-full size-2.5 bg-surface z-10"></p>
+			<p className="absolute top-2.25 -left-0.75 border-dotted border-l-4 border-accent h-13"></p>
 			<FlagTriangleRight
 				size={20}
 				strokeWidth={2}
-				className="absolute top-[65px] left-[-9px] text-accent"
+				className="absolute top-16.25 -left-2.25 text-accent"
 			/>
 
 			<SearchInput
@@ -167,6 +192,23 @@ export const CitiesSelector = () => {
 				onBlur={() => handleBlur("from")}
 				selectedValue={inputs.from.value}
 				error={!inputs.from.isValid}
+				action={
+					inputs.from.value === "" && (
+						<button
+							type="button"
+							onClick={handleLocate}
+							disabled={isLocating}
+							aria-busy={isLocating}
+							aria-label="Utiliser ma position"
+							title="Utiliser ma position"
+							className="py-1 px-3 text-emerald-700 hover:text-emerald-900 dark:text-mint dark:hover:text-white disabled:opacity-60">
+							<LocateFixed
+								size={18}
+								className={clsx(isLocating && "animate-pulse")}
+							/>
+						</button>
+					)
+				}
 			/>
 			<SearchInput
 				name="to"
@@ -201,7 +243,7 @@ export const CitiesSelector = () => {
 					suggestions.map((city: CityORS, index: number) => (
 						<li
 							key={index}
-							className="hover:text-emerald-700 cursor-pointer my-[2px]"
+							className="hover:text-emerald-700 cursor-pointer my-0.5"
 							onClick={() => handleCityClick(city)}>
 							{city.name}
 						</li>
