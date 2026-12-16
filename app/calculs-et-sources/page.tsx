@@ -1,125 +1,86 @@
-import { ReactNode } from "react"
-import clsx from "clsx"
-import { SourceCard } from "../components/UI/SourceCard"
-import { apiSources, otherSources } from "../utils/datas/sources"
+import { ReactNode } from "react";
+import { SourceCard } from "../components/UI/SourceCard";
+import { CarbonGoal } from "../components/CarbonGoal";
+import { apiSources, otherSources } from "../utils/datas/sources";
+import { calculationSteps } from "../utils/datas/calculations";
 
-const Section = ({
-	title,
-	children,
-	className,
-}: {
-	title: string
-	children: ReactNode
-	className?: string
-}) => (
-	<div className={clsx("flex flex-col gap-y-3", className)}>
-		<h2 className="text-xl font-medium border-b-2 border-mint">
-			{title}
-		</h2>
-		<div className="flex flex-col gap-y-6 lg:gap-y-8">{children}</div>
-	</div>
-)
+const sections = {
+  api: "API",
+  calcul: "Calcul",
+  "autres-sources": "Autres sources",
+};
 
-const formulaClassName =
-	"mt-1 bg-field text-forest py-5 px-2 font-medium"
+type SectionId = keyof typeof sections;
+
+const Section = ({ id, children }: { id: SectionId; children: ReactNode }) => (
+  <section id={id} className="flex scroll-mt-28 flex-col gap-6">
+    <h2 className="text-xl md:text-2xl font-medium">{sections[id]}</h2>
+    {children}
+  </section>
+);
 
 export default function CalculationAndSources() {
-	return (
-		<div className="w-full flex flex-col mt-10 md:mt-16">
-			<h1 className="text-2xl md:text-3xl font-medium mb-4 md:mb-10">
-				Calculs et sources
-			</h1>
+  return (
+    <div className="flex flex-col gap-10 md:gap-14">
+      <header className="max-w-2xl">
+        <h1 className="text-2xl md:text-3xl font-medium">Calculs et sources</h1>
+        <p className="mt-3 md:text-lg text-ink-muted">
+          D&apos;où viennent les chiffres d&apos;ecotrajet et comment ils sont
+          calculés.
+        </p>
+      </header>
 
-			<Section title="API" className="mb-10 md:mb-20">
-				{apiSources.map((source) => (
-					<SourceCard key={source.title} {...source} />
-				))}
-			</Section>
+      <div className="flex flex-col gap-12 lg:grid lg:grid-cols-[11rem_1fr] lg:gap-16">
+        <nav aria-label="Sommaire" className="lg:sticky lg:top-8 lg:self-start">
+          <p className="mb-3 hidden text-xs font-medium uppercase tracking-wider text-ink-muted lg:block">
+            Sommaire
+          </p>
+          <ul className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-1 lg:pb-0">
+            {Object.entries(sections).map(([id, title]) => (
+              <li key={id} className="shrink-0">
+                <a
+                  href={`#${id}`}
+                  className="block rounded-full border border-line px-4 py-1.5 text-sm transition-colors hover:border-brand lg:rounded-none lg:border-0 lg:border-l-2 lg:px-3 lg:hover:text-brand-strong dark:lg:hover:text-mint"
+                >
+                  {title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-			<Section title="Calcul" className="mb-10 md:mb-20">
-				<div>
-					<h3 className="text-lg">Coût de fabrication</h3>
-					<p>
-						Comprend l&apos;acheminement des ressources et la fabrication du
-						véhicule.
-					</p>
-				</div>
+        <div className="flex min-w-0 flex-col gap-16 md:gap-20">
+          <Section id="api">
+            <div className="grid gap-4 md:grid-cols-2">
+              {apiSources.map((source) => (
+                <SourceCard key={source.title} {...source} />
+              ))}
+            </div>
+          </Section>
 
-				<div>
-					<h3 className="text-lg">Haversine 🐦‍⬛</h3>
-					<p>
-						La méthode de Haversine est une formule mathématique utilisée pour
-						calculer la distance &quot;à vol d&apos;oiseau&quot; entre deux
-						points sur la surface d&apos;une sphère, comme la Terre.
-					</p>
-					<p>
-						Nous avons utilisé cette méthode pour pouvoir calculer les voyages
-						en avion.
-					</p>
-				</div>
+          <Section id="calcul">
+            {calculationSteps.map(({ title, content }) => (
+              <article
+                key={title}
+                className="flex flex-col gap-3 rounded-card border border-line p-5 md:p-8"
+              >
+                <h3 className="text-lg font-medium">{title}</h3>
+                {content}
+              </article>
+            ))}
 
-				<div>
-					<h3 className="text-lg">Émissions</h3>
-					<p>
-						D&apos;après la base de données <b>Base Empreinte</b>, une moyenne a
-						été calculée pour regrouper l&apos;impact des différents types de
-						carburants. Cette moyenne est ensuite ajustée en fonction de la
-						distance (courte, longue, mixte).
-					</p>
-					<p className="mt-2 text-sm">
-						<b>N.B.</b> Si vous souhaitez aller plus loin et avoir une meilleure
-						granularité nous vous recommandons de vous référer à Base
-						Empreinte®.
-					</p>
-					<p className="flex w-full lg:hover:px-6 lg:w-fit mt-6 mb-2 p-2 border border-current rounded-md duration-300 transition-all ease-in-out">
-						Exemple pour un trajet en voiture 🚗{" "}
-					</p>
-					<p>
-						Pour une distance comprise entre 0 et 50 km, le facteur
-						d&apos;émission est estimé à 131 gCO₂. Au-delà, il est réduit à 107
-						gCO₂.
-					</p>
-					<p className={formulaClassName}>
-						Emissions = Distance(km) x Facteur d’émission(gCO₂/pkm)
-					</p>
-				</div>
+            <CarbonGoal />
+          </Section>
 
-				<div>
-					<h3 className="text-lg">Impact total</h3>
-					<p className={formulaClassName}>
-						Impact = Emissions + coût de fabrication
-					</p>
-				</div>
-
-				<div>
-					<h3 className="text-lg">
-						🎯 2 tonnes: l&apos;objectif carbone à atteindre
-					</h3>
-					<p>
-						Selon l&apos;ADEME, l&apos;empreinte carbone moyenne d&apos;un
-						français est de 9 tonnes par an, soit <b>+125% qu&apos;en 2019</b>{" "}
-						🚨. Face à ce constat alarmant,{" "}
-						<strong>L&apos;Accord de Paris</strong> est signé le 12 décembre
-						2015 lors de la <strong>COP21</strong>.
-					</p>
-					<p className="mt-2">Quel est l&apos;objectif de cet accord ?</p>
-					<p>
-						Il est avant tout de ralentir le réchauffement climatique en
-						limitant l&apos;augmentation des températures sous les 2 °C
-						(idéalement 1,5 °C). Pour y parvenir, cet accord engage un
-						changement systémique impliquant les gouvernements, les industries
-						mais également les citoyens. En résumé, chaque individu devrait
-						réduire son empreinte à <strong>2 tonnes de CO₂</strong> pour
-						limiter les impacts du changements climatique.
-					</p>
-				</div>
-			</Section>
-
-			<Section title="Autres sources">
-				{otherSources.map((source) => (
-					<SourceCard key={source.title} {...source} />
-				))}
-			</Section>
-		</div>
-	)
+          <Section id="autres-sources">
+            <div className="grid gap-4 md:grid-cols-2">
+              {otherSources.map((source) => (
+                <SourceCard key={source.title} {...source} />
+              ))}
+            </div>
+          </Section>
+        </div>
+      </div>
+    </div>
+  );
 }

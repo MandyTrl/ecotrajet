@@ -106,6 +106,13 @@
 		background-color: var(--surface);
 		color: var(--ink);
 	}
+
+	/* Smooth anchor scroll; Next disables it on route changes (data-scroll-behavior) */
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
 }
 
 /* --- PARALLAX ---

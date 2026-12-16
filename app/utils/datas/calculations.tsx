@@ -1,0 +1,70 @@
+import { ReactNode } from "react";
+
+type CalculationStep = {
+  title: string;
+  content: ReactNode;
+};
+
+const Formula = ({ children }: { children: ReactNode }) => (
+  <p className="overflow-x-auto rounded-xl border border-field-border bg-field px-4 py-3 font-mono text-sm">
+    {children}
+  </p>
+);
+
+export const calculationSteps: CalculationStep[] = [
+  {
+    title: "Coût de fabrication",
+    content: (
+      <p>
+        Comprend l&apos;acheminement des ressources et la fabrication du
+        véhicule.
+      </p>
+    ),
+  },
+  {
+    title: "Haversine 🐦‍⬛",
+    content: (
+      <>
+        <p>
+          La méthode de Haversine est une formule mathématique utilisée pour
+          calculer la distance &quot;à vol d&apos;oiseau&quot; entre deux points
+          sur la surface d&apos;une sphère, comme la Terre.
+        </p>
+        <p>
+          Nous avons utilisé cette méthode pour pouvoir calculer les voyages en
+          avion.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Émissions",
+    content: (
+      <>
+        <p>
+          D&apos;après la base de données <b>Base Empreinte</b>, une moyenne a
+          été calculée pour regrouper l&apos;impact des différents types de
+          carburants. Cette moyenne est ensuite ajustée en fonction de la
+          distance (courte, longue, mixte).
+        </p>
+        <p className="text-sm text-ink-muted">
+          <b>N.B.</b> Si vous souhaitez aller plus loin et avoir une meilleure
+          granularité nous vous recommandons de vous référer à Base Empreinte®.
+        </p>
+        <div className="flex flex-col gap-3 rounded-xl border border-line p-4 md:p-5">
+          <p className="font-medium">Exemple pour un trajet en voiture 🚗</p>
+          <p>
+            Pour une distance comprise entre 0 et 50 km, le facteur
+            d&apos;émission est estimé à 131 gCO₂. Au-delà, il est réduit à 107
+            gCO₂.
+          </p>
+          <Formula>Emissions = Distance(km) x Facteur d’émission(gCO₂/pkm)</Formula>
+        </div>
+      </>
+    ),
+  },
+  {
+    title: "Impact total",
+    content: <Formula>Impact = Emissions + coût de fabrication</Formula>,
+  },
+];

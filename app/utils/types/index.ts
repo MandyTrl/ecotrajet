@@ -33,12 +33,7 @@ type CityORS = {
 	coordinates: [number, number]
 }
 
-type Airport = {
-	name: string
-	latitude: number
-	longitude: number
-	type: string
-}
+type Airport = Coordinates & { iata: string }
 
 type Equivalence = {
 	emoji: string

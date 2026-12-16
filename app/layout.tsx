@@ -46,7 +46,12 @@ export default function RootLayout({
 }>) {
   return (
     // suppressHydrationWarning: the inline script adds `.dark` before React hydrates
-    <html lang="fr" className={montserrat.variable} suppressHydrationWarning>
+    <html
+      lang="fr"
+      className={montserrat.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
