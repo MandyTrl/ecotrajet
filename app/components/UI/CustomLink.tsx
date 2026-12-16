@@ -10,7 +10,7 @@ export const CustomLink = ({ link, text, openInNewTab }: LinkProps) => {
 		<Link
 			href={link}
 			target={openInNewTab ? "_blank" : "_self"}
-			className="text-sm underline hover:bg-emerald-100 bg-emerald-200 hover:text-emerald-600 dark:hover:bg-emerald-100 dark:bg-emerald-500 dark:text-emerald-950 transition-colors duration-300">
+			className="text-sm underline bg-mint text-forest hover:bg-emerald-100 hover:text-brand-strong dark:bg-brand transition-colors duration-300">
 			{text}
 		</Link>
 	)

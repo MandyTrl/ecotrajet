@@ -7,12 +7,14 @@ type IllustrationProps = {
 	source: string | StaticImageData
 	description?: string
 	center?: boolean
+	className?: string
 }
 
 export const Illustration = ({
 	source,
 	description,
 	center,
+	className,
 }: IllustrationProps) => {
 	const bp = useBreakpoint()
 	const isMobile = bp === "mobile"
@@ -24,7 +26,7 @@ export const Illustration = ({
 			height={isMobile ? 300 : 450}
 			alt={description ? description : ""}
 			aria-hidden={description ? true : false}
-			className={clsx(center ? "mx-auto" : "mx-auto lg:mx-0")}
+			className={clsx(center ? "mx-auto" : "mx-auto lg:mx-0", className)}
 		/>
 	)
 }

@@ -13,7 +13,7 @@ const Section = ({
 	className?: string
 }) => (
 	<div className={clsx("flex flex-col gap-y-3", className)}>
-		<h2 className="text-xl font-medium border-b-2 border-emerald-200">
+		<h2 className="text-xl font-medium border-b-2 border-mint">
 			{title}
 		</h2>
 		<div className="flex flex-col gap-y-6 lg:gap-y-8">{children}</div>
@@ -21,7 +21,7 @@ const Section = ({
 )
 
 const formulaClassName =
-	"mt-1 bg-[#E8FCF2] dark:bg-emerald-300 text-slate-900 py-5 px-2 font-medium"
+	"mt-1 bg-field text-forest py-5 px-2 font-medium"
 
 export default function CalculationAndSources() {
 	return (
@@ -71,7 +71,7 @@ export default function CalculationAndSources() {
 						granularité nous vous recommandons de vous référer à Base
 						Empreinte®.
 					</p>
-					<p className="flex w-full lg:hover:px-6 lg:w-fit mt-6 mb-2 p-2 border border-emerald-900 dark:border-emerald-200 rounded-md duration-300 transition-all ease-in-out">
+					<p className="flex w-full lg:hover:px-6 lg:w-fit mt-6 mb-2 p-2 border border-current rounded-md duration-300 transition-all ease-in-out">
 						Exemple pour un trajet en voiture 🚗{" "}
 					</p>
 					<p>

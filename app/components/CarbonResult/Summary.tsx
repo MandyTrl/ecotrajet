@@ -10,10 +10,8 @@ export const Summary = () => {
 		<div className="w-fit flex flex-col ease-in-out transition-all duration-300">
 			<div className="flex items-center">
 				<UsersRound
-					color="#032E21"
 					size={22}
 					strokeWidth={1}
-					className="dark:stroke-emerald-100"
 				/>
 				<p className="ml-1">{summary.passengers}</p>
 			</div>
@@ -42,7 +40,7 @@ export const Summary = () => {
 				<span className="font-medium tracking-widder mr-2 md:mr-3 md:text-lg">
 					Émissions estimées:{" "}
 				</span>
-				<span className="w-fit h-fit py-px px-2 md:px-3 text-center font-semibold text-xl bg-emerald-200 rounded-md dark:text-emerald-900">
+				<span className="w-fit h-fit py-px px-2 md:px-3 text-center font-semibold text-xl bg-mint text-forest rounded-md">
 					{summary.carbonEmission} kgCO₂
 				</span>
 			</p>

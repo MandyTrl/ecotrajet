@@ -3,22 +3,10 @@ import {
 	createContext,
 	ReactNode,
 	useState,
-	useEffect,
 	useCallback,
 } from "react"
 import { fetchUserLocation } from "../fetchUserLocation"
 import { Transport } from "../types"
-
-// Theme Context
-export type ThemeContextProps = {
-	darkMode: boolean
-	handleTheme: (theme: boolean) => void
-}
-
-export const ThemeContext = createContext<ThemeContextProps>({
-	darkMode: false,
-	handleTheme: () => {},
-})
 
 // UserLocation Context
 export type UserLocationContextProps = {
@@ -101,21 +89,6 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
 		drawPlaneRoute: false,
 	})
 
-	const [darkMode, setDarkMode] = useState<boolean>(() => {
-		// récupére la préférence utilisateur depuis localStorage
-		if (typeof window !== "undefined") {
-			return localStorage.getItem("theme") === "dark" //par défault "light"
-		}
-		return false
-	})
-
-	useEffect(() => {
-		localStorage.setItem("theme", darkMode ? "dark" : "light")
-		document.documentElement.classList.toggle("dark", darkMode)
-	}, [darkMode])
-
-	const handleTheme = (theme: boolean) => setDarkMode(theme)
-
 	const updateSummary = useCallback((data: Partial<SummaryData>) => {
 		setSummary((prev) => ({ ...prev, ...data }))
 	}, [])
@@ -138,26 +111,20 @@ export const AppProviders = ({ children }: { children: ReactNode }) => {
 	}, [])
 
 	return (
-		<ThemeContext.Provider
+		<UserLocationContext.Provider
 			value={{
-				darkMode,
-				handleTheme,
+				userLocation,
+				handleUserLocation,
 			}}>
-			<UserLocationContext.Provider
+			<CoordinatesContext.Provider
 				value={{
-					userLocation,
-					handleUserLocation,
+					coordinates,
+					handleCoordinates,
 				}}>
-				<CoordinatesContext.Provider
-					value={{
-						coordinates,
-						handleCoordinates,
-					}}>
-					<SummaryContext.Provider value={{ summary, updateSummary }}>
-						{children}
-					</SummaryContext.Provider>
-				</CoordinatesContext.Provider>
-			</UserLocationContext.Provider>
-		</ThemeContext.Provider>
+				<SummaryContext.Provider value={{ summary, updateSummary }}>
+					{children}
+				</SummaryContext.Provider>
+			</CoordinatesContext.Provider>
+		</UserLocationContext.Provider>
 	)
 }

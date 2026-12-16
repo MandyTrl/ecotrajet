@@ -18,7 +18,7 @@ export const CarbonEquivalences = () => {
 					return (
 						<li key={index} className="my-1 pl-1">
 							{el.emoji}{" "}
-							<span className="underline underline-offset-2 decoration-emerald-500">
+							<span className="underline underline-offset-2 decoration-brand">
 								{el.value.toFixed(0)}
 							</span>{" "}
 							{el.label}

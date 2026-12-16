@@ -39,12 +39,14 @@ const IconButton = ({
 				onClick={handleClick}
 				disabled={isDisabled}
 				className={clsx(
-					"w-fit rounded-lg p-2 border bg-emerald-100 dark:bg-emerald-200 ease-in-out duration-150 transition-all disabled:bg-gray-100 disabled:text-gray-500 disabled:hover:border-transparent disabled:cursor-selector dark:disabled:bg-gray-300 dark:disabled:text-gray-500 dark:disabled:hover:border-transparent dark:disabled:cursor-selector",
-					isActive
-						? "border-emerald-700 dark:outline-solid dark:outline-emerald-200 dark:outline-4"
-						: "border-transparent hover:border-emerald-900"
+					"w-fit rounded-lg p-2 border ease-in-out duration-150 transition-all",
+					isDisabled
+						? "bg-disabled text-on-disabled border-transparent cursor-not-allowed"
+						: isActive
+							? "bg-emerald-100 text-forest border-emerald-700 dark:bg-mint dark:border-mint"
+							: "bg-emerald-100 text-forest border-transparent hover:border-brand-deep dark:bg-field dark:text-mint dark:border-field-border dark:hover:border-mint"
 				)}>
-				<Icon color="#032E21" size={28} strokeWidth={1} />
+				<Icon size={28} strokeWidth={1} />
 			</button>
 
 			{transportIsCar && isActive && <CarpoolingBtn />}

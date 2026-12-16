@@ -146,14 +146,13 @@ export const CitiesSelector = () => {
 	}
 
 	return (
-		<div className="relative w-full flex flex-col mt-4 lg:mt-0 pl-3 dark:text-emerald-900">
-			<p className="absolute top-[3px] left-[-6px] border-2 border-emerald-500 dark:border-emerald-200 rounded-full h-[10px] w-[10px] bg-white dark:bg-[#01281E] z-10"></p>
-			<p className="absolute top-[9px] left-[-3px] border-dotted border-l-4 border-emerald-500 dark:border-emerald-200 h-[52px]"></p>
+		<div className="relative w-full flex flex-col mt-4 lg:mt-0 pl-3">
+			<p className="absolute top-[3px] left-[-6px] border-2 border-accent rounded-full h-[10px] w-[10px] bg-surface z-10"></p>
+			<p className="absolute top-[9px] left-[-3px] border-dotted border-l-4 border-accent h-[52px]"></p>
 			<FlagTriangleRight
-				color="#10B981"
 				size={20}
 				strokeWidth={2}
-				className="absolute top-[65px] left-[-9px] dark:stroke-emerald-200"
+				className="absolute top-[65px] left-[-9px] text-accent"
 			/>
 
 			<SearchInput
@@ -195,7 +194,7 @@ export const CitiesSelector = () => {
 						: "opacity-0 max-h-0",
 					hasSuggestions &&
 						"border-t border-t-emerald-500 shadow-sm ring-1 ring-slate-200/40",
-					"w-full bg-white mt-1 transition-all duration-500 ease-out"
+					"w-full bg-white text-forest mt-1 transition-all duration-500 ease-out"
 				)}>
 				{suggestions &&
 					suggestions.length !== 0 &&

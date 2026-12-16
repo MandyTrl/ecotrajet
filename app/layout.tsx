@@ -4,11 +4,13 @@ import "./globals.css"
 import { AppProviders } from "./utils/Context/index"
 import { Navbar } from "./components/Navbar/Navbar"
 import { Footer } from "./components/UI/Footer"
+import { themeScript } from "./utils/theme"
 
 const montserrat = Montserrat({
 	subsets: ["latin", "latin-ext"],
 	weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 	display: "swap",
+	variable: "--font-montserrat",
 })
 
 const title = "Comparez l'empreinte carbone de vos voyages"
@@ -18,6 +20,7 @@ const description =
 export const metadata: Metadata = {
 	title,
 	description,
+	icons: { icon: "/favicon.png" },
 	openGraph: {
 		type: "website",
 		url: "https://ecotrajet-mt.vercel.app/",
@@ -42,10 +45,12 @@ export default function RootLayout({
 	children: React.ReactNode
 }>) {
 	return (
-		<html lang="en">
-			<link rel="icon" href="/favicon.png" />
-			<body
-				className={`${montserrat.className} antialiased text-emerald-950 dark:text-emerald-100 dark:bg-[#01281e]`}>
+		// suppressHydrationWarning: the inline script adds `.dark` before React hydrates
+		<html lang="fr" className={montserrat.variable} suppressHydrationWarning>
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+			</head>
+			<body className="antialiased">
 				<AppProviders>
 					<Navbar />
 					<main className="px-5 py-6 lg:py-8 md:px-20 lg:px-36">

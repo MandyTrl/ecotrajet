@@ -85,6 +85,7 @@ Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur pour
 - [x] Ajout de filtres supplémentaires pour le covoiturage par exemple
 - [x] Comparer l'empreinte carbone du voyage calculé avec le bilan annuel pour obtenir un ratio
 - [x] Ajout d'un dark mode
+- [x] Design tokens (`app/globals.css`) et dark mode sans flash au chargement
 - [ ] Ajouter la fonctionnalité du comparatif simultané
 - [ ] Indiquer une durée moyenne de temps de trajet
 - [ ] Inclure dans la durée moyenne de temps de trajet le temps libre pour faire d'autres activités (travailler, lire..)

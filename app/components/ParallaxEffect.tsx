@@ -14,7 +14,7 @@ export const ParallaxEffect = () => {
 				{summary.isSummaryVisible ? (
 					<p className="w-full text-center z-10 text-white text-4xl italic font-bold">
 						Découvrir le monde, c’est aussi en{" "}
-						<span className="underline underline-offset-4 decoration-4 decoration-emerald-500">
+						<span className="underline underline-offset-4 decoration-4 decoration-brand">
 							prendre soin
 						</span>
 						.
@@ -22,11 +22,11 @@ export const ParallaxEffect = () => {
 				) : (
 					<p className="w-full text-center z-10 text-white text-4xl italic font-bold">
 						Choisir son{" "}
-						<span className="underline underline-offset-4 decoration-4 decoration-emerald-500">
+						<span className="underline underline-offset-4 decoration-4 decoration-brand">
 							chemin
 						</span>
 						, c’est aussi choisir son{" "}
-						<span className="underline underline-offset-4 decoration-4 decoration-emerald-500">
+						<span className="underline underline-offset-4 decoration-4 decoration-brand">
 							impact
 						</span>
 						.

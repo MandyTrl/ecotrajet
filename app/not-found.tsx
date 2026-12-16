@@ -5,7 +5,7 @@ import { CustomLink } from "./components/UI/CustomLink"
 export default function NotFound() {
 	return (
 		<div className="w-full flex flex-col items-center h-screen text-center px-4">
-			<div className="w-[310px] h-[310px] mb-6 md:mb-10 rounded-full p-4 border-8 border-emerald-500">
+			<div className="w-[310px] h-[310px] mb-6 md:mb-10 rounded-full p-4 border-8 border-brand">
 				<Image
 					src={errorGif}
 					alt="Erreur 404"

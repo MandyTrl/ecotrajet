@@ -15,7 +15,7 @@ export default function Project() {
 
 				<div className="w-full flex flex-col lg:flex-row gap-y-10 lg:gap-x-10">
 					<div className="w-full flex flex-col gap-y-3">
-						<h2 className="text-xl font-medium border-b-2 border-emerald-200">
+						<h2 className="text-xl font-medium border-b-2 border-mint">
 							Présentation
 						</h2>
 
@@ -41,7 +41,7 @@ export default function Project() {
 						</p>
 					</div>
 					<div className="w-full flex flex-col gap-y-3">
-						<h2 className="text-xl font-medium border-b-2 border-emerald-200">
+						<h2 className="text-xl font-medium border-b-2 border-mint">
 							Origine du projet
 						</h2>
 

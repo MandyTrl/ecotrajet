@@ -6,28 +6,35 @@ import { useBreakpoint } from "@/app/utils/hooks/useBreakpoints"
 import { MobileNav } from "./MobileNav"
 import { Navigation } from "./Navigation"
 import ThemeToggle from "../UI/ThemeToggle"
-import { useContext } from "react"
-import { ThemeContext } from "@/app/utils/Context"
+
+const logoClassName = "w-[100px] lg:w-[150px]"
 
 export const Navbar = () => {
 	const bp = useBreakpoint()
 	const isMobile = bp === "mobile"
-	const { darkMode } = useContext(ThemeContext)
 
 	return (
 		<header
 			className={clsx(
 				isMobile && "sticky top-0 z-1200 shadow-xs",
-				"w-full px-5 lg:px-16 bg-white dark:bg-[#01281e] w-full flex items-center justify-between"
+				"w-full px-5 lg:px-16 bg-surface flex items-center justify-between"
 			)}>
 			<Link href="/">
 				<Image
-					src={darkMode ? "/logo-dm.svg" : "/logo.svg"}
+					src="/logo.svg"
 					alt="ecotrajet"
 					width={150}
 					height={60}
 					priority
-					className="w-[100px] lg:w-[150px]"
+					className={clsx(logoClassName, "dark:hidden")}
+				/>
+				<Image
+					src="/logo-dm.svg"
+					alt="ecotrajet"
+					width={150}
+					height={60}
+					priority
+					className={clsx(logoClassName, "hidden dark:block")}
 				/>
 			</Link>
 

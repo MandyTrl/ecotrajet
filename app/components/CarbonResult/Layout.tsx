@@ -20,10 +20,9 @@ export const CarbonResult = () => {
 					: "max-h-0 opacity-0 hidden"
 			)}>
 			{summary.noRouteFound && (
-				<div className="w-fit my-5 text-orange-700 text-sm font-medium dark:bg-white">
+				<div className="w-fit my-5 text-alert text-sm font-medium">
 					<div className="flex items-center font-semibold mb-3">
 						<MessageCircleExclamationPoint
-							color="#C64133"
 							size={20}
 							strokeWidth={2}
 							className="mr-1"

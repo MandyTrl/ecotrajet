@@ -39,10 +39,10 @@ const SearchInput = ({
 
 			<div
 				className={clsx(
-					"w-full flex items-center justify-around my-[2px] rounded-md placeholder:text-emerald-700 dark:placeholder:text-emerald-900 border-b border-transparent focus-within:border-emerald-500 dark:shadow-inner",
+					"w-full flex items-center justify-around my-[2px] rounded-md border-b dark:border",
 					error
-						? "bg-red-50 focus-within:border-red-500"
-						: "bg-[#E8FCF2] dark:bg-emerald-200 focus-within:border-emerald-500 dark:focus-within:bg-emerald-100"
+						? "bg-field-error border-red-500/50 focus-within:border-red-500"
+						: "bg-field border-field-border focus-within:border-brand"
 				)}>
 				<input
 					id={name}
@@ -51,7 +51,7 @@ const SearchInput = ({
 					type={type}
 					className={clsx(
 						"flex-1 py-2 px-3 bg-transparent placeholder:text-sm focus:outline-hidden",
-						error && "text-red-900 placeholder:text-red-700"
+						error && "text-field-error-ink placeholder:text-field-error-ink/70"
 					)}
 					value={selectedValue}
 					onChange={handleInputChange}
@@ -66,8 +66,8 @@ const SearchInput = ({
 						className={clsx(
 							"py-1 px-3 font-medium",
 							error
-								? "text-red-700 hover:text-red-900"
-								: "text-emerald-700 hover:text-emerald-900"
+								? "text-field-error-ink/80 hover:text-field-error-ink"
+								: "text-emerald-700 hover:text-emerald-900 dark:text-mint dark:hover:text-white"
 						)}
 						aria-label="Effacer la saisie">
 						x

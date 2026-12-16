@@ -9,10 +9,10 @@ export const CarbonGapChart = () => {
 	const percentage = (actual / target) * 100
 	const strokeDasharray = `${percentage} 100`
 
-	const getColor = () => {
-		if (percentage < 30) return "#10B981"
-		if (percentage < 50) return "#edac12"
-		return "#E9164B"
+	const getStrokeClassName = () => {
+		if (percentage < 30) return "stroke-brand"
+		if (percentage < 50) return "stroke-warning"
+		return "stroke-danger"
 	}
 
 	return (
@@ -34,10 +34,9 @@ export const CarbonGapChart = () => {
 					cy="21"
 					r="15.9155"
 					fill="none"
-					stroke={getColor()} //couleur dynamique
 					strokeWidth="4.5"
 					strokeDasharray={strokeDasharray}
-					className="transition-all duration-500 ease-in-out"
+					className={`${getStrokeClassName()} transition-all duration-500 ease-in-out`}
 				/>
 				{/* Texte au centre avec rotation inverse */}
 				<text
@@ -45,13 +44,13 @@ export const CarbonGapChart = () => {
 					y="50%"
 					dominantBaseline="middle"
 					textAnchor="middle"
-					className="text-[6px] font-bold fill-gray-700 dark:fill-gray-200"
+					className="text-[6px] font-bold fill-current"
 					transform="rotate(90 21 21)">
 					{percentage.toFixed(1)}%
 				</text>
 			</svg>
 
-			<p className="mt-2 text-sm text-gray-600 dark:text-gray-200">
+			<p className="mt-2 text-sm text-ink-muted">
 				{actual.toFixed(2)} t CO₂ / {target} t CO₂
 			</p>
 

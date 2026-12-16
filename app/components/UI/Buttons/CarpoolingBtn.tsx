@@ -35,7 +35,7 @@ export const CarpoolingBtn = () => {
 	return (
 		<div className="w-full" ref={dropdownRef}>
 			<button
-				className="w-7 h-7 absolute top-0 right-[-52%] flex items-center justify-center p-1 rounded-full bg-emerald-900 text-emerald-200 text-sm font-medium border-2 border-white dark:border-[#01281E] dark:text-[#01281E] dark:bg-emerald-200 z-10"
+				className="w-7 h-7 absolute top-0 right-[-52%] flex items-center justify-center p-1 rounded-full bg-brand-deep text-mint text-sm font-medium border-2 border-surface dark:bg-mint dark:text-night z-10"
 				onClick={() => setShowPassengerList((prevState) => !prevState)}
 				aria-label="Sélectionner le nombre de passagers"
 				aria-expanded={showPassengersList}>
@@ -47,7 +47,7 @@ export const CarpoolingBtn = () => {
 					showPassengersList
 						? "opacity-100 translate-y-0 max-h-96"
 						: "opacity-0 max-h-0 pointer-events-none",
-					"min-w-[120px] absolute top-14 -right-8 bg-white rounded-sm p-2 z-1000 transition-all duration-500 ease-out shadow-sm ring-1 ring-emerald-200/40 dark:text-emerald-900"
+					"min-w-[120px] absolute top-14 -right-8 bg-white rounded-sm p-2 z-1000 transition-all duration-500 ease-out shadow-sm ring-1 ring-mint/40 text-forest"
 				)}>
 				{passengersList.map((item) => (
 					<li
