@@ -2,6 +2,7 @@
 import { useState, useContext, useEffect } from "react";
 import { compareTransports } from "../utils/carbonCalculator";
 import { fetchRoutes } from "../utils/fetchRoutes";
+import { getDurationMin } from "../utils/travelDuration";
 import { Transport, TransportMode } from "../utils/types";
 import Button from "./UI/Buttons/Button";
 import { CitiesSelector } from "./CitiesSelector";
@@ -24,8 +25,7 @@ export const Calculator = () => {
 
   // Effect runs after the commit, so the result card is rendered before scrolling
   useEffect(() => {
-    if (calculationCount)
-      document.getElementById("resultat")?.scrollIntoView();
+    if (calculationCount) document.getElementById("resultat")?.scrollIntoView();
   }, [calculationCount]);
 
   const hasMissingData: boolean = !(
@@ -73,6 +73,8 @@ export const Calculator = () => {
       modes,
       distanceOf,
       summary.passengers,
+      (mode) =>
+        getDurationMin(mode, distanceOf(mode), getRoute(mode)?.durationMin),
     );
 
     updateSummary({

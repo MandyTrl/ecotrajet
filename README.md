@@ -94,9 +94,9 @@ yarn convert
 - [x] Design tokens (`app/globals.css`) et dark mode sans flash au chargement
 - [x] Ajouter la fonctionnalité du comparatif simultané
 - [x] Distance et tracé réels des trajets en train (Transitous)
+- [x] Indiquer une durée moyenne de temps de trajet
+- [x] Solution de repli quand Transitous ne trouve pas de trajet en train (vitesses moyennes, tracé en ligne droite)
 - [ ] Zoomer la carte au clic pour visualiser le trajet
-- [ ] Indiquer une durée moyenne de temps de trajet
-- [ ] Solution de repli quand Transitous ne trouve pas de trajet en train (vitesses moyennes, tracé en ligne droite)
 - [ ] Indiquer le temps de marche jusqu'à la gare (dépend du point de départ choisi)
 
 <br>

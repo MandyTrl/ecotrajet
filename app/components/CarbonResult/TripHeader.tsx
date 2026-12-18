@@ -1,11 +1,19 @@
-import { ArrowRight, Luggage, LucideIcon, UsersRound } from "lucide-react";
+import {
+  ArrowRight,
+  Clock,
+  Luggage,
+  LucideIcon,
+  UsersRound,
+} from "lucide-react";
 import { TransportMeta } from "@/app/utils/types";
+import { formatDuration } from "@/app/utils/travelDuration";
 
 type TripHeaderProps = {
   from: string;
   to: string;
   transport: TransportMeta | null;
   distanceKm: number;
+  durationMin?: number;
   passengers: number;
 };
 
@@ -14,11 +22,15 @@ export const TripHeader = ({
   to,
   transport,
   distanceKm,
+  durationMin,
   passengers,
 }: TripHeaderProps) => {
   const chips: { text: string; Icon?: LucideIcon }[] = [
     ...(transport ? [{ text: transport.name, Icon: transport.Icon }] : []),
     { text: `${Math.round(distanceKm)} km` },
+    ...(durationMin
+      ? [{ text: `≈ ${formatDuration(durationMin)}`, Icon: Clock }]
+      : []),
     { text: `${passengers} pers.`, Icon: UsersRound },
   ];
 

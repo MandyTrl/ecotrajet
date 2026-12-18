@@ -77,6 +77,7 @@ export async function POST(req: NextRequest) {
 			if (response.ok) {
 				return {
 					distance: distanceKm,
+					durationMin: Math.round(routeData.summary.duration / 60), // ORS gives seconds
 					route,
 					noRouteFound: false,
 				}

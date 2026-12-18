@@ -63,12 +63,18 @@ export const calculateCarbonEmission = (
 export const compareTransports = (
 	modes: TransportMode[],
 	getDistanceKm: (mode: TransportMode) => number,
-	carPassengers: number
+	carPassengers: number,
+	getDurationMin: (mode: TransportMode) => number | undefined
 ): ModeComparison[] =>
 	modes
 		.map((mode) => {
 			const distanceKm = getDistanceKm(mode)
 			const passengers = mode === TransportMode.Car ? carPassengers : 1
-			return { mode, distanceKm, emissionKg: calculateCarbonEmission(distanceKm, mode, passengers) }
+			return {
+				mode,
+				distanceKm,
+				emissionKg: calculateCarbonEmission(distanceKm, mode, passengers),
+				durationMin: getDurationMin(mode),
+			}
 		})
 		.sort((a, b) => a.emissionKg - b.emissionKg)

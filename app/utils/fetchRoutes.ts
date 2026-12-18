@@ -9,7 +9,6 @@ export type RouteResult = {
 	durationMin?: number
 }
 
-
 const fetchRoute = async (
 	endpoint: string,
 	from: number[],
@@ -58,7 +57,16 @@ export const fetchRoutes = async (
 	return (mode: TransportMode) => {
 		if (mode !== TransportMode.Train) return roadRoute
 		if (trainRoute && !trainRoute.noRouteFound) return trainRoute
-		// Temporary until the fallback step: a road trace would be wrong for the train
-		return roadRoute && { ...roadRoute, route: null }
+		// No timetable: road distance, straight line on the map, duration estimated from average speeds
+		return (
+			roadRoute && {
+				...roadRoute,
+				route: [
+					{ lat: from[1], lon: from[0] },
+					{ lat: to[1], lon: to[0] },
+				],
+				durationMin: undefined,
+			}
+		)
 	}
 }

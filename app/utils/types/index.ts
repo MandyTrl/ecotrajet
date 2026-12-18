@@ -21,6 +21,7 @@ type ModeComparison = {
 	mode: TransportMode
 	distanceKm: number
 	emissionKg: number
+	durationMin?: number
 }
 
 type Coordinates = {

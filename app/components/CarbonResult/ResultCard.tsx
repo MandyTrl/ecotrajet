@@ -21,6 +21,10 @@ export const ResultCard = () => {
         to={to?.name ?? ""}
         transport={selectedMode ? TRANSPORT_MODES[selectedMode] : null}
         distanceKm={summary.distance}
+        durationMin={
+          summary.comparison.find(({ mode }) => mode === selectedMode)
+            ?.durationMin
+        }
         passengers={summary.passengers}
       />
 
