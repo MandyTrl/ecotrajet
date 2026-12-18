@@ -22,6 +22,29 @@ export const calculationSteps: CalculationStep[] = [
     ),
   },
   {
+    title: "Distances selon le mode de transport",
+    content: (
+      <>
+        <ul className="list-disc list-inside flex flex-col gap-1">
+          <li>
+            <b>Voiture et bus</b> : distance par la route, calculée par ORS.
+          </li>
+          <li>
+            <b>Train</b> : distance réelle des voies ferrées, d&apos;après le
+            trajet proposé par Transitous à partir des horaires des réseaux.
+            Seuls les trains et métros sont comptés : la marche jusqu&apos;à la
+            gare n&apos;émet pas de CO₂. Si aucun horaire n&apos;est disponible,
+            la distance par la route est utilisée.
+          </li>
+          <li>
+            <b>Avion</b> : distance à vol d&apos;oiseau (voir Haversine
+            ci-dessous).
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
     title: "Haversine 🐦‍⬛",
     content: (
       <>

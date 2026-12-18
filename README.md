@@ -93,8 +93,11 @@ yarn convert
 - [x] Ajout d'un dark mode
 - [x] Design tokens (`app/globals.css`) et dark mode sans flash au chargement
 - [x] Ajouter la fonctionnalité du comparatif simultané
+- [x] Distance et tracé réels des trajets en train (Transitous)
 - [ ] Zoomer la carte au clic pour visualiser le trajet
 - [ ] Indiquer une durée moyenne de temps de trajet
+- [ ] Solution de repli quand Transitous ne trouve pas de trajet en train (vitesses moyennes, tracé en ligne droite)
+- [ ] Indiquer le temps de marche jusqu'à la gare (dépend du point de départ choisi)
 
 <br>
 
@@ -103,9 +106,16 @@ yarn convert
 Les émissions de CO2 sont calculées à partir de données fournies par :
 
 - [Base Empreinte®](https://prod-basecarbonesolo.ademe-dri.fr/documentation/UPLOAD_DOC_FR/index.htm?sommaire.htm)
-- [Open Route Service](https://giscience.github.io/openrouteservice/)
+- [Open Route Service](https://giscience.github.io/openrouteservice/) (distances routières : voiture et bus)
+- [Transitous](https://transitous.org/sources/) (distances et tracés ferroviaires, à partir des horaires publiés par les réseaux)
 - [OurAirports](https://ourairports.com/data/) (aéroports avec vols réguliers, pour savoir si l'avion est pertinent)
 - Rapports environnementaux, articles et études spécialisées.
+
+<br>
+
+## 📄 Licence
+
+Ce projet est distribué sous licence [MIT](LICENSE).
 
 <br>
 

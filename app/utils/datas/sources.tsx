@@ -10,13 +10,24 @@ export const apiSources: Source[] = [
 					coordonnées (longitude, latitude).
 				</li>
 				<li>
-					Calcul des distances pour les trajets en voiture, bus/autocars et en
-					train.
+					Calcul des distances pour les trajets en voiture et en bus/autocar.
 				</li>
 			</ul>
 		),
 		link: "https://giscience.github.io/openrouteservice/",
 		linkText: "Parcourir la documentation d'ORS",
+	},
+	{
+		title: "Transitous",
+		description: (
+			<p>
+				Service communautaire et open source de calcul d&apos;itinéraires en
+				transports en commun : distance, durée et tracé des trajets en train, à
+				partir des horaires publiés par les réseaux ferroviaires.
+			</p>
+		),
+		link: "https://transitous.org/api/",
+		linkText: "Parcourir la documentation de Transitous",
 	},
 	{
 		title: "Base Empreinte®",

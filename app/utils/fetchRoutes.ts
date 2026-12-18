@@ -6,35 +6,34 @@ export type RouteResult = {
 	distanceKm: number
 	route: Route | null
 	noRouteFound: boolean
+	durationMin?: number
 }
 
-// The bus drives on the same roads as the car, so it shares its distance
-export const getORSProfile = (mode: TransportMode) =>
-	mode === TransportMode.Car || mode === TransportMode.Bus ? "driving-car" : "cycling-regular"
 
 const fetchRoute = async (
+	endpoint: string,
 	from: number[],
 	to: number[],
-	mode: TransportMode,
 	distanceKm: number
 ): Promise<RouteResult | null> => {
 	try {
-		const response = await fetch("/api/getDistance", {
+		const response = await fetch(endpoint, {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({ from, to, mode, distance: distanceKm }),
+			body: JSON.stringify({ from, to, distance: distanceKm }),
 		})
 		const data = await response.json()
 
-		// The caller falls back to the straight-line distance: a warning, not an error
+		// The caller falls back to another distance: a warning, not an error
 		if (!response.ok) {
-			console.warn(`Route unavailable, straight-line distance used: ${data.error}`)
+			console.warn(`Route unavailable (${endpoint}): ${data.error}`)
 			return null
 		}
 		return {
 			distanceKm: Number(data.distance) || distanceKm,
 			route: data.route,
 			noRouteFound: data.noRouteFound,
+			durationMin: data.durationMin,
 		}
 	} catch (error) {
 		console.error("Error fetching distance:", error)
@@ -42,20 +41,24 @@ const fetchRoute = async (
 	}
 }
 
-// One ORS call per profile, in parallel: train and bus share the same one
+// Car and bus share the ORS road route, train uses Transitous timetables, in parallel.
+// Transitous coverage depends on published timetables: the ORS road distance is the fallback.
 export const fetchRoutes = async (
 	from: number[],
 	to: number[],
 	modes: TransportMode[],
 	distanceKm: number
 ) => {
-	const modeByProfile = new Map(modes.map((mode) => [getORSProfile(mode), mode]))
-	const entries = await Promise.all(
-		[...modeByProfile].map(
-			async ([profile, mode]) =>
-				[profile, await fetchRoute(from, to, mode, distanceKm)] as const
-		)
-	)
-	const routes = new Map(entries)
-	return (mode: TransportMode) => routes.get(getORSProfile(mode)) ?? null
+	const hasTrain = modes.includes(TransportMode.Train)
+	const [roadRoute, trainRoute] = await Promise.all([
+		modes.length ? fetchRoute("/api/getDistance", from, to, distanceKm) : null,
+		hasTrain ? fetchRoute("/api/getTransit", from, to, distanceKm) : null,
+	])
+
+	return (mode: TransportMode) => {
+		if (mode !== TransportMode.Train) return roadRoute
+		if (trainRoute && !trainRoute.noRouteFound) return trainRoute
+		// Temporary until the fallback step: a road trace would be wrong for the train
+		return roadRoute && { ...roadRoute, route: null }
+	}
 }

@@ -2,7 +2,8 @@
 // sans se soucier des routes sinueuses ou des obstacles.
 // La formule de haversine permet de déterminer la distance entre deux points d'une sphère, à partir de leurs longitudes et latitudes. Cette version se base sur le modèle WGS84 en prenant en compte l'aplatissement terrestre.
 
-export const calculateHaversineDistance = (
+// Unrounded: summing thousands of short polyline segments needs the full precision
+export const haversineKm = (
 	startLon: number,
 	startLat: number,
 	endLon: number,
@@ -29,7 +30,13 @@ export const calculateHaversineDistance = (
 			Math.cos(toRad(endLat)) *
 			Math.sin(distanceLon / 2) ** 2
 	const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
-	const distanceKm = radius * c
-
-	return Math.round(distanceKm * 10) / 10 //arrondi à 1 décimale
+	return radius * c
 }
+
+export const calculateHaversineDistance = (
+	startLon: number,
+	startLat: number,
+	endLon: number,
+	endLat: number
+): number =>
+	Math.round(haversineKm(startLon, startLat, endLon, endLat) * 10) / 10 //arrondi à 1 décimale

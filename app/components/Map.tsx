@@ -84,7 +84,9 @@ export const Map: React.FC = () => {
 			L.tileLayer(
 				`https://basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}{r}.png?key=${process.env.NEXT_PUBLIC_CARTO_API_KEY}`,
 				{
-					attribution: "©CARTO ©OpenStreetMap",
+					// Transitous usage policy requires a visible link to its data sources
+					attribution:
+						'©CARTO ©OpenStreetMap · Train : <a href="https://transitous.org/sources/" target="_blank" rel="noopener noreferrer">Transitous</a>',
 				}
 			).addTo(map)
 

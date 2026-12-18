@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from "next/server"
 import polyline from "@mapbox/polyline"
-import { getORSProfile } from "@/app/utils/fetchRoutes"
+
+// Car and bus share the road route
+const ORS_PROFILE = "driving-car"
 
 export async function POST(req: NextRequest) {
 	try {
-		const { from, to, mode, distance } = await req.json()
+		const { from, to, distance } = await req.json()
 
-		if (!from || !to || !mode || !distance) {
+		if (!from || !to || !distance) {
 			return NextResponse.json(
 				{ error: "Missing or invalid body parameters" },
 				{ status: 400 }
@@ -18,14 +20,13 @@ export async function POST(req: NextRequest) {
 			return NextResponse.json({ error: "API key is missing" }, { status: 500 })
 		}
 
-		const modeORS = getORSProfile(mode)
 		const headers: HeadersInit = {
 			"Content-Type": "application/json",
 			Authorization: apiKey,
 		}
 
 		const fetchRoute = async (radius = 500, attempt = 1, maxAttempts = 5) => {
-			const url = `https://api.heigit.org/openrouteservice/v2/directions/${modeORS}`
+			const url = `https://api.heigit.org/openrouteservice/v2/directions/${ORS_PROFILE}`
 
 			const body = {
 				coordinates: [from, to],
@@ -41,7 +42,7 @@ export async function POST(req: NextRequest) {
 
 			// ORS répond par une page HTML quand un profil est indisponible (ex. 503 maintenance)
 			if (!response.headers.get("content-type")?.includes("application/json")) {
-				throw new Error(`ORS unavailable for ${modeORS} (HTTP ${response.status})`)
+				throw new Error(`ORS unavailable for ${ORS_PROFILE} (HTTP ${response.status})`)
 			}
 
 			const data = await response.json()
