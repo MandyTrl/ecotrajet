@@ -1,6 +1,7 @@
 "use client";
 import { useContext } from "react";
 import Image from "next/image";
+import clsx from "clsx";
 import { SummaryContext } from "../utils/Context";
 import hikingImg from "@/public/hikking.avif";
 import trainTravelImg from "@/public/train-travel.jpg";
@@ -8,11 +9,15 @@ import trainTravelImg from "@/public/train-travel.jpg";
 const highlightClassName =
   "underline underline-offset-4 decoration-4 decoration-brand";
 
-export const ParallaxEffect = () => {
+export const ParallaxEffect = ({
+  className = "h-64 md:h-80 rounded-card",
+}: {
+  className?: string;
+}) => {
   const { summary } = useContext(SummaryContext);
 
   return (
-    <section className="parallax-banner relative h-64 md:h-80 overflow-clip rounded-card">
+    <section className={clsx("parallax-banner relative overflow-clip", className)}>
       <div className="parallax-layer absolute inset-x-0 top-[-15%] h-[130%]">
         <Image
           src={summary.isSummaryVisible ? hikingImg : trainTravelImg}

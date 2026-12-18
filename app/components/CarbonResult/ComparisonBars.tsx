@@ -21,20 +21,15 @@ export const ComparisonBars = ({ comparison, selectedMode }: ComparisonProps) =>
 
         return (
           <li key={mode}>
-            <div className="mb-2 flex items-end justify-between gap-3">
+            <div className="mb-2 flex items-center justify-between gap-3">
               <span className={clsx("flex items-center gap-2", isSelected && "font-semibold")}>
                 <Icon size={20} strokeWidth={1.5} aria-hidden />
                 {name}
                 {isSelected && <SelectedBadge />}
               </span>
 
-              <span className="text-right tabular-nums">
-                <span className="font-semibold">{emissionKg} kgCO₂</span>
-                <span className="block text-xs text-ink-muted">
-                  {index === 0
-                    ? `🌱 le plus sobre · ${Math.round(distanceKm)} km`
-                    : `×${lowestKg ? Math.round(emissionKg / lowestKg) : "–"} vs le plus sobre · ${Math.round(distanceKm)} km`}
-                </span>
+              <span className="whitespace-nowrap font-semibold tabular-nums">
+                {emissionKg} kgCO₂
               </span>
             </div>
 
@@ -47,6 +42,13 @@ export const ComparisonBars = ({ comparison, selectedMode }: ComparisonProps) =>
                 }}
               />
             </div>
+
+            <p className="mt-1.5 text-xs text-ink-muted tabular-nums">
+              {index === 0
+                ? "🌱 le plus sobre"
+                : `×${lowestKg ? Math.round(emissionKg / lowestKg) : "–"} vs le plus sobre`}
+              {` · ${Math.round(distanceKm)} km`}
+            </p>
           </li>
         );
       })}

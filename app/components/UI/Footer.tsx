@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ParallaxEffect } from "../ParallaxEffect";
 
 const footerGroups = [
   {
@@ -22,19 +23,33 @@ const footerGroups = [
   },
 ];
 
+// Inverted arch: the page (surface color) hangs into the footer as a parabola, round at any width
+const Arch = ({ className }: { className: string }) => (
+  <svg
+    aria-hidden
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+    className={`block w-full fill-surface ${className}`}
+  >
+    <path d="M0 0H100Q50 200 0 0Z" />
+  </svg>
+);
+
 export const Footer = () => (
   <footer className="mt-16 md:mt-24 bg-brand-deep text-white text-xs font-light">
-    {/* Inverted arch: the page (surface color) hangs into the footer as a parabola, round at any width */}
-    <svg
-      aria-hidden
-      viewBox="0 0 100 100"
-      preserveAspectRatio="none"
-      className="block w-full h-12 md:h-20 lg:h-28 fill-surface"
-    >
-      <path d="M0 0H100Q50 200 0 0Z" />
-    </svg>
+    {/* Mobile: the banner is part of the footer, under the arch, fading into the green */}
+    <div className="relative md:hidden">
+      <ParallaxEffect className="h-96" />
+      <Arch className="absolute inset-x-0 top-0 h-12" />
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent via-brand-deep/60 via-55% to-brand-deep"
+      />
+    </div>
 
-    <div className="container-page flex flex-col gap-10 py-10 md:py-14">
+    <Arch className="hidden md:block md:h-20 lg:h-28" />
+
+    <div className="container-page flex flex-col gap-10 pt-2 pb-10 md:py-14">
       <div className="flex flex-col items-center gap-10 text-center md:flex-row md:items-start md:justify-between md:text-left">
         <div>
           <Image

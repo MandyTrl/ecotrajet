@@ -4,7 +4,12 @@ import worldHug from "@/public/world-hug.svg";
 import { CustomLink } from "../components/UI/CustomLink";
 import { Illustration } from "../components/UI/Illustration";
 
-const highlights = ["Gratuit", "Indépendant", "Données publiques", "Open source"];
+const highlights = [
+  "Gratuit",
+  "Indépendant",
+  "Données publiques",
+  "Open source",
+];
 
 export default function Project() {
   return (

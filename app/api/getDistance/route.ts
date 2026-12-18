@@ -39,6 +39,11 @@ export async function POST(req: NextRequest) {
 				body: JSON.stringify(body),
 			})
 
+			// ORS répond par une page HTML quand un profil est indisponible (ex. 503 maintenance)
+			if (!response.headers.get("content-type")?.includes("application/json")) {
+				throw new Error(`ORS unavailable for ${modeORS} (HTTP ${response.status})`)
+			}
+
 			const data = await response.json()
 
 			// Sans ce garde-fou, une clé invalide serait masquée en "aucun trajet trouvé"

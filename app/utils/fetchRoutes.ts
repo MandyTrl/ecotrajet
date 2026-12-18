@@ -26,8 +26,9 @@ const fetchRoute = async (
 		})
 		const data = await response.json()
 
+		// The caller falls back to the straight-line distance: a warning, not an error
 		if (!response.ok) {
-			console.error(data.error)
+			console.warn(`Route unavailable, straight-line distance used: ${data.error}`)
 			return null
 		}
 		return {
