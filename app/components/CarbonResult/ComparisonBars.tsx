@@ -9,6 +9,15 @@ type ComparisonProps = {
   selectedMode: TransportMode | null;
 };
 
+// Ratio when it can be computed, difference when the most sober mode rounds to 0 kg
+const gapLabel = (index: number, emissionKg: number, lowestKg: number) => {
+  if (index === 0) return "🌱 le plus sobre";
+  if (emissionKg === lowestKg) return "🌱 aussi sobre";
+  return lowestKg
+    ? `×${Math.round(emissionKg / lowestKg)} vs le plus sobre`
+    : `+${emissionKg} kgCO₂ vs le plus sobre`;
+};
+
 // Ranked horizontal bars, length proportional to the emission
 export const ComparisonBars = ({
   comparison,
@@ -54,9 +63,7 @@ export const ComparisonBars = ({
               </div>
 
               <p className="mt-1.5 text-xs text-ink-muted tabular-nums">
-                {index === 0
-                  ? "🌱 le plus sobre"
-                  : `×${lowestKg ? Math.round(emissionKg / lowestKg) : "–"} vs le plus sobre`}
+                {gapLabel(index, emissionKg, lowestKg)}
                 {` · ${Math.round(distanceKm)} km`}
                 {durationMin ? ` · ≈ ${formatDuration(durationMin)}` : null}
               </p>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react"
+import { useEffect, useMemo, useRef } from "react"
 import { calculateHaversineDistance } from "../calculateHarvesineDistance"
 import { findNearestAirport } from "../findNearestAirport"
 import { Coordinates, TransportMode } from "../types"
@@ -34,7 +34,11 @@ export const useDistanceCalculator = (
 		[from, to]
 	)
 
+
+	const lastDistanceRef = useRef(distance)
 	useEffect(() => {
+		if (lastDistanceRef.current === distance) return
+		lastDistanceRef.current = distance
 		updateSummary({ distance })
 	}, [distance, updateSummary])
 

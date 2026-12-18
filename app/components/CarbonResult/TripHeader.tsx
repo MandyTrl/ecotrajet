@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { TransportMeta } from "@/app/utils/types";
 import { formatDuration } from "@/app/utils/travelDuration";
+import { Tooltip } from "../UI/Tooltip";
 
 type TripHeaderProps = {
   from: string;
@@ -25,13 +26,15 @@ export const TripHeader = ({
   durationMin,
   passengers,
 }: TripHeaderProps) => {
-  const chips: { text: string; Icon?: LucideIcon }[] = [
-    ...(transport ? [{ text: transport.name, Icon: transport.Icon }] : []),
-    { text: `${Math.round(distanceKm)} km` },
-    ...(durationMin
-      ? [{ text: `≈ ${formatDuration(durationMin)}`, Icon: Clock }]
+  const chips: { text: string; hint: string; Icon?: LucideIcon }[] = [
+    ...(transport
+      ? [{ text: transport.name, hint: "Moyen de transport choisi", Icon: transport.Icon }]
       : []),
-    { text: `${passengers} pers.`, Icon: UsersRound },
+    { text: `${Math.round(distanceKm)} km`, hint: "Distance du trajet" },
+    ...(durationMin
+      ? [{ text: `≈ ${formatDuration(durationMin)}`, hint: "Temps de trajet moyen estimé", Icon: Clock }]
+      : []),
+    { text: `${passengers} pers.`, hint: "Nombre de passagers", Icon: UsersRound },
   ];
 
   return (
@@ -52,13 +55,15 @@ export const TripHeader = ({
         />
       </h2>
       <ul className="flex flex-wrap gap-2 text-sm">
-        {chips.map(({ text, Icon }) => (
-          <li
-            key={text}
-            className="flex items-center gap-1.5 rounded-full bg-field px-3 py-1"
-          >
-            {Icon && <Icon size={16} strokeWidth={1.5} aria-hidden />}
-            {text}
+        {chips.map(({ text, hint, Icon }) => (
+          <li key={text}>
+            <Tooltip
+              label={hint}
+              className="flex items-center gap-1.5 rounded-full bg-field px-3 py-1"
+            >
+              {Icon && <Icon size={16} strokeWidth={1.5} aria-hidden />}
+              {text}
+            </Tooltip>
           </li>
         ))}
       </ul>

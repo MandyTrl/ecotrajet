@@ -27,10 +27,18 @@ export const CitiesSelector = () => {
 	const { coordinates, handleCoordinates } = useContext(CoordinatesContext)
 	const { updateSummary } = useContext(SummaryContext)
 
-	const [inputs, setInputs] = useState<Record<"from" | "to", InputState>>({
-		from: { value: "", isValid: true, lastSelected: null },
-		to: { value: "", isValid: true, lastSelected: null },
+	// Restored from context: the selector remounts when navigating back to the home page
+	const toInputState = (name?: string): InputState => ({
+		value: name ?? "",
+		isValid: true,
+		lastSelected: name ?? null,
 	})
+	const [inputs, setInputs] = useState<Record<"from" | "to", InputState>>(
+		() => ({
+			from: toInputState(coordinates.from?.name),
+			to: toInputState(coordinates.to?.name),
+		})
+	)
 
 	const [suggestions, setSuggestions] = useState<CityORS[] | null>(null)
 	const [activeField, setActiveField] = useState<"from" | "to" | null>(null)
